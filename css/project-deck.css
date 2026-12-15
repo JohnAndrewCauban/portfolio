@@ -399,6 +399,14 @@
   object-fit: contain;
 }
 
+.deck-logo-slot.has-logo {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: #ffffff;
+  padding: 7px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
 .deck-view-details-btn {
   appearance: none;
   border: 1px solid rgba(255, 255, 255, 0.16);
