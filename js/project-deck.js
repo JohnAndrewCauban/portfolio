@@ -16,30 +16,59 @@
     let activeDeckIndex = Math.min(2, deckCards.length - 1);
     const totalCards = deckCards.length;
 
-    function layoutDeck() {
+    function layoutDeck(direction) {
       const half = Math.floor(totalCards / 2);
 
       deckCards.forEach((card, idx) => {
+        const prevOffset = Number(card.getAttribute('data-offset'));
         let diff = (idx - activeDeckIndex + totalCards) % totalCards;
         if (diff > half) diff -= totalCards;
 
+        // Detect wrap-around (-2 <-> +2) so wrapping card arcs cleanly behind others
+        const isWrapping = !Number.isNaN(prevOffset) && Math.abs(diff - prevOffset) > 2;
+        card.classList.toggle('is-wrapping', isWrapping);
+        if (isWrapping) {
+          setTimeout(() => card.classList.remove('is-wrapping'), 460);
+        }
+
         card.setAttribute('data-offset', String(diff));
-        card.classList.toggle('active', diff === 0);
+        const isActive = diff === 0;
+        card.classList.toggle('active', isActive);
+
+        if (isActive && direction) {
+          card.classList.remove('is-entering');
+          void card.offsetWidth;
+          card.classList.add('is-entering');
+        }
       });
 
       if (deckCounter) {
         const activeTitle =
           deckCards[activeDeckIndex]?.querySelector('.deck-card-title')?.textContent?.trim() || 'Project';
         deckCounter.textContent = `${activeTitle} · ${activeDeckIndex + 1} / ${totalCards}`;
+        if (direction) {
+          deckCounter.classList.remove('slide-next', 'slide-prev');
+          void deckCounter.offsetWidth;
+          deckCounter.classList.add(direction > 0 ? 'slide-next' : 'slide-prev');
+        }
       }
     }
 
-    function setDeckIndex(nextIdx) {
+    function setDeckIndex(nextIdx, explicitDirection) {
       const clamped = ((nextIdx % totalCards) + totalCards) % totalCards;
       if (clamped !== activeDeckIndex) {
+        const dir = explicitDirection || (nextIdx > activeDeckIndex ? 1 : -1);
         activeDeckIndex = clamped;
-        layoutDeck();
+        layoutDeck(dir);
       }
+    }
+
+    function pulseNavButton(btn) {
+      if (!btn) return;
+      btn.classList.remove('is-pressed');
+      void btn.offsetWidth;
+      btn.classList.add('is-pressed');
+      setTimeout(() => btn.classList.remove('is-pressed'), 220);
     }
 
     window.__setDeckIndex = setDeckIndex;
@@ -97,6 +126,9 @@
         mountedPlaceholder = null;
       }
 
+      if (document.activeElement && projectModal.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
       projectModal.classList.add('hidden');
       projectModal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
@@ -146,16 +178,24 @@
       });
     });
 
-    deckPrevBtn?.addEventListener('click', () => setDeckIndex(activeDeckIndex - 1));
-    deckNextBtn?.addEventListener('click', () => setDeckIndex(activeDeckIndex + 1));
+    deckPrevBtn?.addEventListener('click', () => {
+      pulseNavButton(deckPrevBtn);
+      setDeckIndex(activeDeckIndex - 1, -1);
+    });
+    deckNextBtn?.addEventListener('click', () => {
+      pulseNavButton(deckNextBtn);
+      setDeckIndex(activeDeckIndex + 1, 1);
+    });
 
     deckWrapper?.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        setDeckIndex(activeDeckIndex - 1);
+        pulseNavButton(deckPrevBtn);
+        setDeckIndex(activeDeckIndex - 1, -1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        setDeckIndex(activeDeckIndex + 1);
+        pulseNavButton(deckNextBtn);
+        setDeckIndex(activeDeckIndex + 1, 1);
       }
     });
 
