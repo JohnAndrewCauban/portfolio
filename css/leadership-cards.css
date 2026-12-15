@@ -235,7 +235,7 @@
   color: var(--text-primary);
 }
 
-#experience .leadership-card:nth-child(2) .lead-tag:first-child {
+#experience .leadership-card:nth-child(1) .lead-tag:first-child {
   border-color: rgba(52, 211, 153, 0.38);
   background: rgba(52, 211, 153, 0.12);
   color: var(--accent);
