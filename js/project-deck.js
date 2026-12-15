@@ -207,6 +207,8 @@
       document.body.style.overflow = 'hidden';
     }
 
+    window.__openProjectModal = openProjectModal;
+
     function closeProjectModal() {
       if (!projectModal || projectModal.classList.contains('hidden')) return;
 

@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="styles.css?v=20261215h" />
   <link rel="stylesheet" href="css/hero-backdrop.css?v=1.0.6" />
   <link rel="stylesheet" href="css/project-deck.css?v=1.0.5" />
+  <link rel="stylesheet" href="css/skills-matrix.css?v=1.0.7" />
 </head>
 <body>
   <!-- Scroll Reading Progress Bar -->
@@ -1051,176 +1052,61 @@ Battle Realms Zen Trainer (v1.59.1) - SINGLE PLAYER ONLY
       </div>
     </section>
 
-    <!-- Interactive Skills Filter Matrix (Andre Codilla Inspiration) -->
+    <!-- Interactive Skills Tile Grid & Inspector (Andre Codilla Inspiration) -->
     <section class="section skills-section container" id="skills">
       <div class="section-header">
         <span class="section-tag">Interactive Tech Matrix</span>
         <h2 class="section-title">Core Skills &amp; Technologies</h2>
         <p class="section-desc">
-          Click any technology badge below to filter and highlight the exact projects where I utilized it.
+          The languages, frameworks, and tools I work with. Pick one to inspect details and jump to where I've used it.
         </p>
       </div>
 
-      <div class="skills-filter-wrapper">
-        <div class="filter-header">
-          <span class="filter-status">Filter by stack:</span>
-          <button class="filter-reset-btn active" data-filter="all">Show All Projects (5)</button>
+      <div class="skills-matrix-shell">
+        <div class="skills-tabs-bar" role="tablist" aria-label="Technology Categories">
+          <button type="button" class="skills-tab-btn active" data-skills-tab="languages" role="tab" aria-selected="true">
+            <span>Languages</span>
+            <span class="tab-count">7</span>
+          </button>
+          <button type="button" class="skills-tab-btn" data-skills-tab="tools" role="tab" aria-selected="false">
+            <span>Frameworks &amp; Tools</span>
+            <span class="tab-count">20</span>
+          </button>
         </div>
 
-        <div class="skill-category-group">
-          <!-- 1. Languages -->
-          <div class="category-block">
-            <span class="cat-title">Languages</span>
-            <div class="pill-cloud">
-              <button class="skill-pill" data-tech="Java">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Java (17+)</span>
-              </button>
-              <button class="skill-pill" data-tech="Python">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Python</span>
-              </button>
-              <span class="skill-pill skill-static">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>TypeScript</span>
-              </span>
-              <button class="skill-pill" data-tech="JavaScript">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>JavaScript</span>
-              </button>
-              <span class="skill-pill skill-static">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Kotlin</span>
-              </span>
-              <span class="skill-pill skill-static">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>C / C++</span>
-              </span>
-              <span class="skill-pill skill-static">
-                <svg class="skill-logo svg-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-                <span>SQL</span>
-              </span>
+        <div class="skills-matrix-box">
+          <div class="skills-tile-grid" id="skillsTileGrid" aria-label="Technologies grid"></div>
+
+          <div class="skills-inspector-panel" id="skillsInspectorPanel" aria-live="polite">
+            <div class="inspector-top" id="skillsInspectorTop">
+              <div class="inspector-logo-wrap" id="inspectorLogoWrap"></div>
+              <h3 class="inspector-title" id="inspectorTitle">Java (17+)</h3>
+              <p class="inspector-category" id="inspectorCategory">Language</p>
+              <p class="inspector-desc" id="inspectorDesc"></p>
+            </div>
+
+            <div class="inspector-bottom">
+              <div class="inspector-used-label" id="inspectorUsedLabel">WHERE I'VE USED IT</div>
+              <div class="inspector-project-links" id="inspectorProjectLinks"></div>
             </div>
           </div>
+        </div>
 
-          <!-- 2. Backend -->
-          <div class="category-block">
-            <span class="cat-title">Backend</span>
-            <div class="pill-cloud">
-              <span class="skill-pill skill-static">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Spring Boot 3</span>
-              </span>
-              <span class="skill-pill skill-static">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Spring Security (JWT / RBAC)</span>
-              </span>
-              <span class="skill-pill skill-static">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Spring Data JPA</span>
-              </span>
-              <span class="skill-pill skill-static">
-                <svg class="skill-logo svg-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                <span>RESTful APIs</span>
-              </span>
-              <button class="skill-pill" data-tech="ServiceNow">
-                <svg class="skill-logo svg-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
-                <span>ServiceNow (Scoped Apps, Business Rules)</span>
-              </button>
-              <button class="skill-pill" data-tech="Django">
-                <img class="skill-logo skill-logo-django" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Django</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 3. Frontend & UI -->
-          <div class="category-block">
-            <span class="cat-title">Frontend &amp; UI</span>
-            <div class="pill-cloud">
-              <button class="skill-pill" data-tech="React">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>React.js</span>
-              </button>
-              <span class="skill-pill skill-static">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/reactrouter/reactrouter-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>React Router</span>
-              </span>
-              <span class="skill-pill skill-static">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Tailwind CSS</span>
-              </span>
-              <button class="skill-pill" data-tech="HTML/CSS">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>HTML5 / CSS3</span>
-              </button>
-              <button class="skill-pill" data-tech="Android Studio">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Android Studio</span>
-              </button>
-              <span class="skill-pill skill-static">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jetpackcompose/jetpackcompose-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Jetpack Compose</span>
-              </span>
-              <span class="skill-pill skill-static">
-                <svg class="skill-logo svg-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path></svg>
-                <span>ServiceNow Service Portal</span>
-              </span>
-            </div>
-          </div>
-
-          <!-- 4. Data & Tools -->
-          <div class="category-block">
-            <span class="cat-title">Data &amp; Tools</span>
-            <div class="pill-cloud">
-              <button class="skill-pill" data-tech="Supabase">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>PostgreSQL</span>
-              </button>
-              <button class="skill-pill" data-tech="Supabase">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Supabase (Database &amp; Storage)</span>
-              </button>
-              <span class="skill-pill skill-static">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>MySQL</span>
-              </span>
-              <button class="skill-pill" data-tech="Git">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Git &amp; GitHub</span>
-              </button>
-              <span class="skill-pill skill-static">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Docker</span>
-              </span>
-              <span class="skill-pill skill-static">
-                <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" loading="lazy" onerror="this.style.display='none'" />
-                <span>Postman</span>
-              </span>
-              <span class="skill-pill skill-static">
-                <svg class="skill-logo svg-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-                <span>QA Test Engineering</span>
-              </span>
-            </div>
-          </div>
-
-          <!-- 5. Soft Skills -->
-          <div class="category-block category-block-wide">
-            <span class="cat-title">Soft Skills</span>
-            <div class="pill-cloud">
-              <span class="skill-pill skill-static">
-                <svg class="skill-logo svg-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-                <span>Adaptability</span>
-              </span>
-              <span class="skill-pill skill-static">
-                <svg class="skill-logo svg-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-                <span>Multi-tasking</span>
-              </span>
-              <span class="skill-pill skill-static">
-                <svg class="skill-logo svg-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                <span>Communication</span>
-              </span>
-            </div>
+        <div class="soft-skills-bar">
+          <span class="soft-skills-label">Soft Skills</span>
+          <div class="soft-skills-pills">
+            <span class="soft-skill-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              <span>Adaptability</span>
+            </span>
+            <span class="soft-skill-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              <span>Multi-tasking</span>
+            </span>
+            <span class="soft-skill-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <span>Communication</span>
+            </span>
           </div>
         </div>
       </div>
@@ -1437,6 +1323,7 @@ Battle Realms Zen Trainer (v1.59.1) - SINGLE PLAYER ONLY
 
   <!-- JavaScript -->
   <script src="script.js?v=1.0.5"></script>
-  <script src="js/project-deck.js?v=1.0.5"></script>
+  <script src="js/project-deck.js?v=1.0.7"></script>
+  <script src="js/skills-matrix.js?v=1.0.7"></script>
 </body>
 </html>

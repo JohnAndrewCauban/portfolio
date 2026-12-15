@@ -1,0 +1,431 @@
+/* =========================================================================
+   Modular Interactive Skills Tile Grid & Inspector (v1.0.1)
+   Inspired by Andre Codilla's Languages / Tools Inspector Matrix
+   ========================================================================= */
+
+.skills-matrix-shell {
+  margin-top: 8px;
+}
+
+/* Category Tabs (Languages vs. Tools & Frameworks) */
+.skills-tabs-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 18px;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.skills-tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 11px 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.skills-tab-btn + .skills-tab-btn {
+  border-left: 1px solid var(--card-border);
+}
+
+.skills-tab-btn .tab-count {
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+.skills-tab-btn:hover:not(.active) {
+  color: var(--text-primary);
+  background: rgba(52, 211, 153, 0.06);
+}
+
+.skills-tab-btn.active {
+  background: var(--accent);
+  color: #051a0d;
+}
+
+.skills-tab-btn.active .tab-count {
+  opacity: 0.9;
+}
+
+/* Main Split Box: Tile Grid (Left) + Inspector (Right) */
+.skills-matrix-box {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  background: var(--card);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+}
+
+/* Left Tile Grid */
+.skills-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  border-right: 1px solid var(--card-border);
+}
+
+.skill-tile {
+  position: relative;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  min-height: 118px;
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  cursor: pointer;
+  border-right: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.skill-tile:nth-child(4n) {
+  border-right: none;
+}
+
+.skill-tile-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+}
+
+.skill-tile-icon img,
+.skill-tile-icon svg {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+}
+
+.skill-tile:not(.active) .skill-tile-icon img {
+  filter: grayscale(0.85) brightness(0.92);
+  opacity: 0.85;
+}
+
+[data-theme="light"] .skill-tile:not(.active) .skill-tile-icon img {
+  filter: grayscale(0.75) brightness(0.85);
+}
+
+.skill-tile:hover:not(.active) {
+  background: rgba(52, 211, 153, 0.07);
+  color: var(--text-primary);
+}
+
+.skill-tile:hover .skill-tile-icon {
+  transform: translateY(-2px) scale(1.08);
+}
+
+.skill-tile:hover .skill-tile-icon img {
+  filter: none;
+  opacity: 1;
+}
+
+.skill-tile-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* Active Selected Tile */
+.skill-tile.active {
+  background: var(--accent);
+  color: #051a0d;
+  box-shadow: inset 0 0 0 1px rgba(5, 26, 13, 0.15);
+}
+
+.skill-tile.active .skill-tile-icon img {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.22));
+  opacity: 1;
+}
+
+.skill-tile.active .skill-tile-icon svg {
+  color: #051a0d;
+}
+
+/* Subtle corner reticle marks on hover / active */
+.skill-tile::before,
+.skill-tile::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--accent);
+  border-style: solid;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.skill-tile::before {
+  top: 6px;
+  left: 6px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.skill-tile::after {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.skill-tile:hover:not(.active)::before,
+.skill-tile:hover:not(.active)::after {
+  opacity: 0.75;
+}
+
+/* Right Detail Inspector Panel */
+.skills-inspector-panel {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 440px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.02) 0%, rgba(52, 211, 153, 0.02) 100%);
+}
+
+.inspector-top.is-updating {
+  animation: inspectorReveal 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes inspectorReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.inspector-logo-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.inspector-logo-wrap img,
+.inspector-logo-wrap svg {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.inspector-logo-wrap svg {
+  color: var(--accent);
+}
+
+.inspector-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.inspector-category {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.inspector-desc {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 46ch;
+}
+
+.inspector-bottom {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--card-border);
+}
+
+.inspector-used-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.inspector-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inspector-project-btn {
+  appearance: none;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.inspector-project-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #051a0d;
+  transform: translateY(-1px);
+}
+
+.inspector-toolkit-note {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Compact Soft Skills Bar below Matrix */
+.soft-skills-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px 20px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.soft-skills-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.soft-skills-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.soft-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+}
+
+.soft-skill-chip svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .skills-matrix-box {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-tile-grid {
+    border-right: none;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .skills-inspector-panel {
+    min-height: 290px;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-tabs-bar {
+    width: 100%;
+  }
+
+  .skills-tab-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 0.72rem;
+  }
+
+  .skills-tile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .skill-tile:nth-child(4n) {
+    border-right: 1px solid var(--card-border);
+  }
+
+  .skill-tile:nth-child(3n) {
+    border-right: none;
+  }
+
+  .skill-tile {
+    min-height: 98px;
+    padding: 12px 6px;
+  }
+
+  .inspector-title {
+    font-size: 1.5rem;
+  }
+}
