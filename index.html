@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="styles.css?v=20261215h" />
   <link rel="stylesheet" href="css/hero-backdrop.css?v=1.0.6" />
   <link rel="stylesheet" href="css/project-deck.css?v=1.0.5" />
-  <link rel="stylesheet" href="css/skills-matrix.css?v=1.0.7" />
+  <link rel="stylesheet" href="css/skills-matrix.css?v=1.0.8" />
 </head>
 <body>
   <!-- Scroll Reading Progress Bar -->
@@ -1052,62 +1052,78 @@ Battle Realms Zen Trainer (v1.59.1) - SINGLE PLAYER ONLY
       </div>
     </section>
 
-    <!-- Interactive Skills Tile Grid & Inspector (Andre Codilla Inspiration) -->
+    <!-- Interactive Skills — Emerald Glassmorphic Bento -->
     <section class="section skills-section container" id="skills">
       <div class="section-header">
         <span class="section-tag">Interactive Tech Matrix</span>
         <h2 class="section-title">Core Skills &amp; Technologies</h2>
         <p class="section-desc">
-          The languages, frameworks, and tools I work with. Pick one to inspect details and jump to where I've used it.
+          Filter by category or click any technology chip to inspect where and how I've used it across projects.
         </p>
       </div>
 
-      <div class="skills-matrix-shell">
-        <div class="skills-tabs-bar" role="tablist" aria-label="Technology Categories">
-          <button type="button" class="skills-tab-btn active" data-skills-tab="languages" role="tab" aria-selected="true">
+      <div class="skills-vibe-shell">
+        <div class="skills-filter-pills" role="tablist" aria-label="Skill Categories">
+          <button type="button" class="skills-cat-pill active" data-skills-group="all" role="tab" aria-selected="true">
+            <span>All Skills</span>
+            <span class="cat-count">27</span>
+          </button>
+          <button type="button" class="skills-cat-pill" data-skills-group="languages" role="tab" aria-selected="false">
             <span>Languages</span>
-            <span class="tab-count">7</span>
+            <span class="cat-count">7</span>
           </button>
-          <button type="button" class="skills-tab-btn" data-skills-tab="tools" role="tab" aria-selected="false">
-            <span>Frameworks &amp; Tools</span>
-            <span class="tab-count">20</span>
+          <button type="button" class="skills-cat-pill" data-skills-group="backend" role="tab" aria-selected="false">
+            <span>Backend</span>
+            <span class="cat-count">6</span>
+          </button>
+          <button type="button" class="skills-cat-pill" data-skills-group="frontend" role="tab" aria-selected="false">
+            <span>Frontend &amp; UI</span>
+            <span class="cat-count">7</span>
+          </button>
+          <button type="button" class="skills-cat-pill" data-skills-group="data" role="tab" aria-selected="false">
+            <span>Data &amp; Tools</span>
+            <span class="cat-count">7</span>
           </button>
         </div>
 
-        <div class="skills-matrix-box">
-          <div class="skills-tile-grid" id="skillsTileGrid" aria-label="Technologies grid"></div>
+        <div class="skills-bento-grid">
+          <div class="skills-glass-catalog">
+            <div class="skills-chip-cloud" id="skillsChipCloud" aria-label="Technology chips"></div>
 
-          <div class="skills-inspector-panel" id="skillsInspectorPanel" aria-live="polite">
-            <div class="inspector-top" id="skillsInspectorTop">
-              <div class="inspector-logo-wrap" id="inspectorLogoWrap"></div>
-              <h3 class="inspector-title" id="inspectorTitle">Java (17+)</h3>
-              <p class="inspector-category" id="inspectorCategory">Language</p>
-              <p class="inspector-desc" id="inspectorDesc"></p>
-            </div>
-
-            <div class="inspector-bottom">
-              <div class="inspector-used-label" id="inspectorUsedLabel">WHERE I'VE USED IT</div>
-              <div class="inspector-project-links" id="inspectorProjectLinks"></div>
+            <div class="vibe-soft-divider">
+              <span class="vibe-soft-heading">Soft Skills</span>
+              <span class="vibe-soft-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                <span>Adaptability</span>
+              </span>
+              <span class="vibe-soft-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                <span>Multi-tasking</span>
+              </span>
+              <span class="vibe-soft-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Communication</span>
+              </span>
             </div>
           </div>
-        </div>
 
-        <div class="soft-skills-bar">
-          <span class="soft-skills-label">Soft Skills</span>
-          <div class="soft-skills-pills">
-            <span class="soft-skill-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-              <span>Adaptability</span>
-            </span>
-            <span class="soft-skill-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-              <span>Multi-tasking</span>
-            </span>
-            <span class="soft-skill-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-              <span>Communication</span>
-            </span>
-          </div>
+          <aside class="skills-spotlight-card" aria-live="polite">
+            <div class="spotlight-content" id="spotlightContent">
+              <div class="spotlight-head-row">
+                <div class="spotlight-icon-halo" id="spotlightIconHalo"></div>
+                <div>
+                  <span class="spotlight-cat-badge" id="spotlightCatBadge">Language</span>
+                  <h3 class="spotlight-title" id="spotlightTitle">Java (17+)</h3>
+                </div>
+              </div>
+              <p class="spotlight-desc" id="spotlightDesc"></p>
+            </div>
+
+            <div class="spotlight-footer">
+              <div class="spotlight-used-label" id="spotlightUsedLabel">Used in Selected Projects</div>
+              <div class="spotlight-project-pills" id="spotlightProjectPills"></div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -1323,7 +1339,7 @@ Battle Realms Zen Trainer (v1.59.1) - SINGLE PLAYER ONLY
 
   <!-- JavaScript -->
   <script src="script.js?v=1.0.5"></script>
-  <script src="js/project-deck.js?v=1.0.7"></script>
-  <script src="js/skills-matrix.js?v=1.0.7"></script>
+  <script src="js/project-deck.js?v=1.0.8"></script>
+  <script src="js/skills-matrix.js?v=1.0.8"></script>
 </body>
 </html>

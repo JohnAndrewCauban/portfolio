@@ -1,5 +1,5 @@
 /**
- * Modular Interactive Skills Tile Grid & Inspector (v1.0.1)
+ * Modular Interactive Core Skills — Emerald Glassmorphic Bento (v1.0.8)
  */
 (function () {
   'use strict';
@@ -22,297 +22,300 @@
 
   const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/';
 
-  const SKILLS_DATA = {
-    languages: [
-      {
-        id: 'java',
-        name: 'Java (17+)',
-        tileLabel: 'Java (17+)',
-        category: 'Language · Core Backend & Systems',
-        icon: `${DEVICON}java/java-original.svg`,
-        desc: 'Primary language for backend APIs, system utilities, Android apps, and low-level memory tools.',
-        projects: ['project-zentrainer', 'project-bandspace']
-      },
-      {
-        id: 'python',
-        name: 'Python',
-        tileLabel: 'Python',
-        category: 'Language · Web & Scripting',
-        icon: `${DEVICON}python/python-original.svg`,
-        desc: 'Used for Django full-stack web backends, data modeling, and rapid automation scripting.',
-        projects: ['project-aercs', 'project-trancit']
-      },
-      {
-        id: 'typescript',
-        name: 'TypeScript',
-        tileLabel: 'TypeScript',
-        category: 'Language · Typed Frontend',
-        icon: `${DEVICON}typescript/typescript-original.svg`,
-        desc: 'Type-safe UI components, structured API contracts, and scalable React web architectures.',
-        projects: []
-      },
-      {
-        id: 'javascript',
-        name: 'JavaScript',
-        tileLabel: 'JavaScript',
-        category: 'Language · Web & ServiceNow',
-        icon: `${DEVICON}javascript/javascript-original.svg`,
-        desc: 'Client scripts, ServiceNow server/business rules, interactive DOM logic, and web applications.',
-        projects: ['project-citelle']
-      },
-      {
-        id: 'kotlin',
-        name: 'Kotlin',
-        tileLabel: 'Kotlin',
-        category: 'Language · Android Modern UI',
-        icon: `${DEVICON}kotlin/kotlin-original.svg`,
-        desc: 'Modern Android mobile UI development alongside Jetpack Compose.',
-        projects: []
-      },
-      {
-        id: 'cpp',
-        name: 'C / C++',
-        tileLabel: 'C / C++',
-        category: 'Language · Systems Fundamentals',
-        icon: `${DEVICON}cplusplus/cplusplus-original.svg`,
-        desc: 'Foundational systems programming, memory addressing, and algorithmic problem solving.',
-        projects: []
-      },
-      {
-        id: 'sql',
-        name: 'SQL',
-        tileLabel: 'SQL',
-        category: 'Language · Relational Queries',
-        svgKey: 'sql',
-        desc: 'Relational schema design, multi-table queries, indexing, and row-level authorization policies.',
-        projects: ['project-aercs', 'project-bandspace', 'project-trancit']
-      }
-    ],
-    tools: [
-      {
-        id: 'spring-boot',
-        name: 'Spring Boot 3',
-        tileLabel: 'Spring Boot 3',
-        category: 'Backend Framework',
-        icon: `${DEVICON}spring/spring-original.svg`,
-        desc: 'Structured enterprise Java REST services, layered controllers, and service architecture.',
-        projects: []
-      },
-      {
-        id: 'spring-security',
-        name: 'Spring Security',
-        tileLabel: 'Spring Security',
-        category: 'Authentication · JWT / RBAC',
-        icon: `${DEVICON}spring/spring-original.svg`,
-        desc: 'Stateless JWT authentication filters and role-based access control (RBAC) guards.',
-        projects: []
-      },
-      {
-        id: 'spring-jpa',
-        name: 'Spring Data JPA',
-        tileLabel: 'Spring Data JPA',
-        category: 'ORM & Persistence',
-        icon: `${DEVICON}spring/spring-original.svg`,
-        desc: 'Entity relationships, repository abstractions, and clean transactional database persistence.',
-        projects: []
-      },
-      {
-        id: 'rest-apis',
-        name: 'RESTful APIs',
-        tileLabel: 'RESTful APIs',
-        category: 'Backend Architecture',
-        svgKey: 'api',
-        desc: 'Designing clean JSON endpoints, validation workflows, and frontend-backend integrations.',
-        projects: ['project-aercs', 'project-citelle']
-      },
-      {
-        id: 'servicenow',
-        name: 'ServiceNow',
-        tileLabel: 'ServiceNow',
-        category: 'Enterprise Cloud · Scoped Apps',
-        svgKey: 'servicenow',
-        desc: 'Scoped application architecture, GlideRecord business rules, approval flows, and RBAC.',
-        projects: ['project-citelle']
-      },
-      {
-        id: 'service-portal',
-        name: 'Service Portal',
-        tileLabel: 'Service Portal',
-        category: 'Enterprise UI · ServiceNow',
-        svgKey: 'portal',
-        desc: 'Custom ServiceNow reservation portals and user-facing booking interfaces.',
-        projects: ['project-citelle']
-      },
-      {
-        id: 'django',
-        name: 'Django',
-        tileLabel: 'Django',
-        category: 'Backend Web Framework',
-        icon: `${DEVICON}django/django-plain.svg`,
-        desc: 'Relational models, authentication views, and structured backend logic for full-stack apps.',
-        projects: ['project-aercs', 'project-trancit']
-      },
-      {
-        id: 'react',
-        name: 'React.js',
-        tileLabel: 'React.js',
-        category: 'Frontend Library',
-        icon: `${DEVICON}react/react-original.svg`,
-        desc: 'Component-driven institutional dashboards, interactive repositories, and state management.',
-        projects: ['project-aercs']
-      },
-      {
-        id: 'react-router',
-        name: 'React Router',
-        tileLabel: 'React Router',
-        category: 'Frontend Routing',
-        icon: `${DEVICON}reactrouter/reactrouter-original.svg`,
-        desc: 'Multi-view single-page navigation and protected role-based routes.',
-        projects: ['project-aercs']
-      },
-      {
-        id: 'tailwind',
-        name: 'Tailwind CSS',
-        tileLabel: 'Tailwind CSS',
-        category: 'UI Styling',
-        icon: `${DEVICON}tailwindcss/tailwindcss-original.svg`,
-        desc: 'Utility-first responsive layouts, clean component spacing, and consistent design tokens.',
-        projects: ['project-aercs']
-      },
-      {
-        id: 'html-css',
-        name: 'HTML5 / CSS3',
-        tileLabel: 'HTML5 / CSS3',
-        category: 'Web Fundamentals',
-        icon: `${DEVICON}html5/html5-original.svg`,
-        desc: 'Semantic markup, CSS Grid/Flexbox layouts, 3D animations, and responsive web UI.',
-        projects: ['project-trancit']
-      },
-      {
-        id: 'android-studio',
-        name: 'Android Studio',
-        tileLabel: 'Android Studio',
-        category: 'Mobile IDE & Platform',
-        icon: `${DEVICON}androidstudio/androidstudio-original.svg`,
-        desc: 'Building companion Android views and SQLite-backed mobile reservation workflows.',
-        projects: ['project-bandspace']
-      },
-      {
-        id: 'jetpack-compose',
-        name: 'Jetpack Compose',
-        tileLabel: 'Compose',
-        category: 'Declarative Android UI',
-        icon: `${DEVICON}jetpackcompose/jetpackcompose-original.svg`,
-        desc: 'Declarative Kotlin UI components and reactive state layouts for Android.',
-        projects: []
-      },
-      {
-        id: 'postgresql',
-        name: 'PostgreSQL',
-        tileLabel: 'PostgreSQL',
-        category: 'Relational Database',
-        icon: `${DEVICON}postgresql/postgresql-original.svg`,
-        desc: 'Structured institutional schemas, relational integrity, and Row-Level Security (RLS).',
-        projects: ['project-aercs']
-      },
-      {
-        id: 'supabase',
-        name: 'Supabase',
-        tileLabel: 'Supabase',
-        category: 'Database & Storage',
-        icon: `${DEVICON}supabase/supabase-original.svg`,
-        desc: 'Managed PostgreSQL, authentication, bucket file storage, and RLS authorization.',
-        projects: ['project-aercs']
-      },
-      {
-        id: 'mysql',
-        name: 'MySQL',
-        tileLabel: 'MySQL',
-        category: 'Relational Database',
-        icon: `${DEVICON}mysql/mysql-original.svg`,
-        desc: 'Relational tables, transactional CRUD queries, and application database management.',
-        projects: []
-      },
-      {
-        id: 'git',
-        name: 'Git & GitHub',
-        tileLabel: 'Git & GitHub',
-        category: 'Version Control',
-        icon: `${DEVICON}git/git-original.svg`,
-        desc: 'Branching workflows, pull requests, and collaborative codebase management across all projects.',
-        projects: ['project-zentrainer', 'project-aercs', 'project-citelle', 'project-bandspace', 'project-trancit']
-      },
-      {
-        id: 'docker',
-        name: 'Docker',
-        tileLabel: 'Docker',
-        category: 'Containerization',
-        icon: `${DEVICON}docker/docker-original.svg`,
-        desc: 'Containerized local development and reproducible backend service environments.',
-        projects: []
-      },
-      {
-        id: 'postman',
-        name: 'Postman',
-        tileLabel: 'Postman',
-        category: 'API Testing',
-        icon: `${DEVICON}postman/postman-original.svg`,
-        desc: 'Testing REST endpoints, auth headers, request payloads, and error handling.',
-        projects: []
-      },
-      {
-        id: 'qa-testing',
-        name: 'QA Testing',
-        tileLabel: 'QA Testing',
-        category: 'Quality Assurance',
-        svgKey: 'qa',
-        desc: 'Structured test cases, edge-case validation, and end-to-end verification before release.',
-        projects: []
-      }
-    ]
-  };
+  const SKILLS = [
+    // Languages (7)
+    {
+      id: 'java',
+      name: 'Java (17+)',
+      group: 'languages',
+      category: 'Languages · Backend & Systems',
+      icon: `${DEVICON}java/java-original.svg`,
+      desc: 'Primary language for backend APIs, system utilities, Android apps, and low-level memory tools.',
+      projects: ['project-zentrainer', 'project-bandspace']
+    },
+    {
+      id: 'python',
+      name: 'Python',
+      group: 'languages',
+      category: 'Languages · Web & Scripting',
+      icon: `${DEVICON}python/python-original.svg`,
+      desc: 'Used for Django full-stack web backends, relational data modeling, and rapid scripting.',
+      projects: ['project-aercs', 'project-trancit']
+    },
+    {
+      id: 'typescript',
+      name: 'TypeScript',
+      group: 'languages',
+      category: 'Languages · Typed Frontend',
+      icon: `${DEVICON}typescript/typescript-original.svg`,
+      desc: 'Type-safe UI components, structured API contracts, and maintainable React applications.',
+      projects: []
+    },
+    {
+      id: 'javascript',
+      name: 'JavaScript',
+      group: 'languages',
+      category: 'Languages · Web & ServiceNow',
+      icon: `${DEVICON}javascript/javascript-original.svg`,
+      desc: 'Client scripts, ServiceNow server business rules, interactive DOM logic, and web applications.',
+      projects: ['project-citelle']
+    },
+    {
+      id: 'kotlin',
+      name: 'Kotlin',
+      group: 'languages',
+      category: 'Languages · Android',
+      icon: `${DEVICON}kotlin/kotlin-original.svg`,
+      desc: 'Modern Android mobile development paired with Jetpack Compose.',
+      projects: []
+    },
+    {
+      id: 'cpp',
+      name: 'C / C++',
+      group: 'languages',
+      category: 'Languages · Systems',
+      icon: `${DEVICON}cplusplus/cplusplus-original.svg`,
+      desc: 'Foundational systems programming, memory addressing, and algorithmic problem solving.',
+      projects: []
+    },
+    {
+      id: 'sql',
+      name: 'SQL',
+      group: 'languages',
+      category: 'Languages · Relational Data',
+      svgKey: 'sql',
+      desc: 'Relational schema design, multi-table queries, indexing, and row-level authorization policies.',
+      projects: ['project-aercs', 'project-bandspace', 'project-trancit']
+    },
 
-  const tabBtns = document.querySelectorAll('.skills-tab-btn');
-  const tileGrid = document.getElementById('skillsTileGrid');
-  const inspectorTop = document.getElementById('skillsInspectorTop');
-  const inspectorLogo = document.getElementById('inspectorLogoWrap');
-  const inspectorTitle = document.getElementById('inspectorTitle');
-  const inspectorCat = document.getElementById('inspectorCategory');
-  const inspectorDesc = document.getElementById('inspectorDesc');
-  const inspectorProjects = document.getElementById('inspectorProjectLinks');
-  const inspectorUsedLabel = document.getElementById('inspectorUsedLabel');
+    // Backend (6)
+    {
+      id: 'spring-boot',
+      name: 'Spring Boot 3',
+      group: 'backend',
+      category: 'Backend Framework',
+      icon: `${DEVICON}spring/spring-original.svg`,
+      desc: 'Structured enterprise Java REST services, layered controllers, and service architecture.',
+      projects: []
+    },
+    {
+      id: 'spring-security',
+      name: 'Spring Security (JWT / RBAC)',
+      group: 'backend',
+      category: 'Backend · Auth & Access Control',
+      icon: `${DEVICON}spring/spring-original.svg`,
+      desc: 'Stateless JWT authentication filters and role-based access control (RBAC) guards.',
+      projects: []
+    },
+    {
+      id: 'spring-jpa',
+      name: 'Spring Data JPA',
+      group: 'backend',
+      category: 'Backend · ORM & Persistence',
+      icon: `${DEVICON}spring/spring-original.svg`,
+      desc: 'Entity relationships, repository abstractions, and clean transactional persistence.',
+      projects: []
+    },
+    {
+      id: 'rest-apis',
+      name: 'RESTful APIs',
+      group: 'backend',
+      category: 'Backend Architecture',
+      svgKey: 'api',
+      desc: 'Designing clean JSON endpoints, validation workflows, and frontend-backend integrations.',
+      projects: ['project-aercs', 'project-citelle']
+    },
+    {
+      id: 'servicenow',
+      name: 'ServiceNow (Scoped Apps, Business Rules)',
+      group: 'backend',
+      category: 'Enterprise Cloud · ServiceNow',
+      svgKey: 'servicenow',
+      desc: 'Scoped application architecture, GlideRecord business rules, approval flows, and RBAC.',
+      projects: ['project-citelle']
+    },
+    {
+      id: 'django',
+      name: 'Django',
+      group: 'backend',
+      category: 'Backend Web Framework',
+      icon: `${DEVICON}django/django-plain.svg`,
+      desc: 'Relational models, authentication views, and structured backend logic for full-stack apps.',
+      projects: ['project-aercs', 'project-trancit']
+    },
 
-  if (!tileGrid || !inspectorTop) return;
+    // Frontend & UI (7)
+    {
+      id: 'react',
+      name: 'React.js',
+      group: 'frontend',
+      category: 'Frontend Library',
+      icon: `${DEVICON}react/react-original.svg`,
+      desc: 'Component-driven institutional dashboards, interactive repositories, and state management.',
+      projects: ['project-aercs']
+    },
+    {
+      id: 'react-router',
+      name: 'React Router',
+      group: 'frontend',
+      category: 'Frontend Routing',
+      icon: `${DEVICON}reactrouter/reactrouter-original.svg`,
+      desc: 'Multi-view single-page navigation and protected role-based routes.',
+      projects: ['project-aercs']
+    },
+    {
+      id: 'tailwind',
+      name: 'Tailwind CSS',
+      group: 'frontend',
+      category: 'Frontend Styling',
+      icon: `${DEVICON}tailwindcss/tailwindcss-original.svg`,
+      desc: 'Utility-first responsive layouts, clean component spacing, and consistent design tokens.',
+      projects: ['project-aercs']
+    },
+    {
+      id: 'html-css',
+      name: 'HTML5 / CSS3',
+      group: 'frontend',
+      category: 'Frontend Fundamentals',
+      icon: `${DEVICON}html5/html5-original.svg`,
+      desc: 'Semantic markup, CSS Grid/Flexbox layouts, 3D animations, and responsive web UI.',
+      projects: ['project-trancit']
+    },
+    {
+      id: 'android-studio',
+      name: 'Android Studio',
+      group: 'frontend',
+      category: 'Mobile Platform',
+      icon: `${DEVICON}androidstudio/androidstudio-original.svg`,
+      desc: 'Building companion Android views and SQLite-backed mobile reservation workflows.',
+      projects: ['project-bandspace']
+    },
+    {
+      id: 'jetpack-compose',
+      name: 'Jetpack Compose',
+      group: 'frontend',
+      category: 'Declarative Android UI',
+      icon: `${DEVICON}jetpackcompose/jetpackcompose-original.svg`,
+      desc: 'Declarative Kotlin UI components and reactive state layouts for Android.',
+      projects: []
+    },
+    {
+      id: 'service-portal',
+      name: 'ServiceNow Service Portal',
+      group: 'frontend',
+      category: 'Enterprise UI · ServiceNow',
+      svgKey: 'portal',
+      desc: 'Custom ServiceNow reservation portals and user-facing booking interfaces.',
+      projects: ['project-citelle']
+    },
 
-  let currentTab = 'languages';
-  let currentSkillId = SKILLS_DATA.languages[0].id;
+    // Data & Tools (7)
+    {
+      id: 'postgresql',
+      name: 'PostgreSQL',
+      group: 'data',
+      category: 'Data & Storage · RDBMS',
+      icon: `${DEVICON}postgresql/postgresql-original.svg`,
+      desc: 'Structured institutional schemas, relational integrity, and Row-Level Security (RLS).',
+      projects: ['project-aercs']
+    },
+    {
+      id: 'supabase',
+      name: 'Supabase (Database & Storage)',
+      group: 'data',
+      category: 'Data & Storage · BaaS',
+      icon: `${DEVICON}supabase/supabase-original.svg`,
+      desc: 'Managed PostgreSQL, authentication, bucket file storage, and RLS authorization.',
+      projects: ['project-aercs']
+    },
+    {
+      id: 'mysql',
+      name: 'MySQL',
+      group: 'data',
+      category: 'Data & Storage · RDBMS',
+      icon: `${DEVICON}mysql/mysql-original.svg`,
+      desc: 'Relational tables, transactional CRUD queries, and application database management.',
+      projects: []
+    },
+    {
+      id: 'git',
+      name: 'Git & GitHub',
+      group: 'data',
+      category: 'Tools · Version Control',
+      icon: `${DEVICON}git/git-original.svg`,
+      desc: 'Branching workflows, pull requests, and collaborative codebase management across all projects.',
+      projects: ['project-zentrainer', 'project-aercs', 'project-citelle', 'project-bandspace', 'project-trancit']
+    },
+    {
+      id: 'docker',
+      name: 'Docker',
+      group: 'data',
+      category: 'Tools · Containers',
+      icon: `${DEVICON}docker/docker-original.svg`,
+      desc: 'Containerized local development and reproducible backend service environments.',
+      projects: []
+    },
+    {
+      id: 'postman',
+      name: 'Postman',
+      group: 'data',
+      category: 'Tools · API Testing',
+      icon: `${DEVICON}postman/postman-original.svg`,
+      desc: 'Testing REST endpoints, auth headers, request payloads, and error handling.',
+      projects: []
+    },
+    {
+      id: 'qa-testing',
+      name: 'QA Test Engineering',
+      group: 'data',
+      category: 'Tools · Quality Assurance',
+      svgKey: 'qa',
+      desc: 'Structured test cases, edge-case validation, and end-to-end verification before release.',
+      projects: []
+    }
+  ];
 
-  function renderIconMarkup(item) {
+  const catPills = document.querySelectorAll('.skills-cat-pill');
+  const chipCloud = document.getElementById('skillsChipCloud');
+  const spotlightContent = document.getElementById('spotlightContent');
+  const spotlightHalo = document.getElementById('spotlightIconHalo');
+  const spotlightCat = document.getElementById('spotlightCatBadge');
+  const spotlightTitle = document.getElementById('spotlightTitle');
+  const spotlightDesc = document.getElementById('spotlightDesc');
+  const spotlightUsedLabel = document.getElementById('spotlightUsedLabel');
+  const spotlightProjectPills = document.getElementById('spotlightProjectPills');
+
+  if (!chipCloud || !spotlightContent) return;
+
+  let activeGroup = 'all';
+  let activeSkillId = SKILLS[0].id;
+
+  function renderIcon(item) {
     if (item.svgKey && SVG_ICONS[item.svgKey]) {
       return SVG_ICONS[item.svgKey];
     }
     return `<img src="${item.icon}" alt="" loading="lazy" />`;
   }
 
-  function renderInspector(item) {
-    inspectorTop.classList.remove('is-updating');
-    void inspectorTop.offsetWidth;
-    inspectorTop.classList.add('is-updating');
+  function renderSpotlight(item) {
+    spotlightContent.classList.remove('is-updating');
+    void spotlightContent.offsetWidth;
+    spotlightContent.classList.add('is-updating');
 
-    inspectorLogo.innerHTML = renderIconMarkup(item);
-    inspectorTitle.textContent = item.name;
-    inspectorCat.textContent = item.category;
-    inspectorDesc.textContent = item.desc;
+    spotlightHalo.innerHTML = renderIcon(item);
+    spotlightCat.textContent = item.category;
+    spotlightTitle.textContent = item.name;
+    spotlightDesc.textContent = item.desc;
 
-    inspectorProjects.innerHTML = '';
+    spotlightProjectPills.innerHTML = '';
     if (item.projects && item.projects.length > 0) {
-      inspectorUsedLabel.textContent = "WHERE I'VE USED IT";
+      spotlightUsedLabel.textContent = 'Used in Selected Projects';
       item.projects.forEach((projId) => {
         const meta = PROJECTS_META[projId];
         if (!meta) return;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'inspector-project-btn';
+        btn.className = 'spotlight-project-btn';
         btn.innerHTML = `<span>${meta.label}</span><span aria-hidden="true">&#8599;</span>`;
         btn.addEventListener('click', () => {
           if (typeof window.__setDeckIndex === 'function') {
@@ -322,58 +325,60 @@
             window.__openProjectModal(projId);
           }
         });
-        inspectorProjects.appendChild(btn);
+        spotlightProjectPills.appendChild(btn);
       });
     } else {
-      inspectorUsedLabel.textContent = 'TOOLKIT';
+      spotlightUsedLabel.textContent = 'Engineering Toolkit';
       const note = document.createElement('span');
-      note.className = 'inspector-toolkit-note';
-      note.textContent = 'Part of my engineering toolkit.';
-      inspectorProjects.appendChild(note);
+      note.className = 'spotlight-toolkit-note';
+      note.textContent = 'Part of my core development & coursework stack.';
+      spotlightProjectPills.appendChild(note);
     }
   }
 
-  function renderGrid() {
-    const items = SKILLS_DATA[currentTab] || [];
-    tileGrid.innerHTML = '';
+  function renderChips() {
+    const visibleSkills = activeGroup === 'all' ? SKILLS : SKILLS.filter((s) => s.group === activeGroup);
+    if (!visibleSkills.some((s) => s.id === activeSkillId) && visibleSkills.length > 0) {
+      activeSkillId = visibleSkills[0].id;
+    }
 
-    items.forEach((item) => {
+    chipCloud.innerHTML = '';
+    visibleSkills.forEach((item) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `skill-tile${item.id === currentSkillId ? ' active' : ''}`;
+      btn.className = `vibe-skill-chip${item.id === activeSkillId ? ' active' : ''}`;
       btn.setAttribute('data-skill-id', item.id);
+      const hasProjectsDot = item.projects && item.projects.length > 0 ? '<span class="chip-dot" title="Used in showcase projects"></span>' : '';
+      const djangoCls = item.id === 'django' ? ' chip-icon-django' : '';
       btn.innerHTML = `
-        <span class="skill-tile-icon">${renderIconMarkup(item)}</span>
-        <span class="skill-tile-label">${item.tileLabel}</span>
+        <span class="chip-icon${djangoCls}">${renderIcon(item)}</span>
+        <span>${item.name}</span>
+        ${hasProjectsDot}
       `;
       btn.addEventListener('click', () => {
-        if (currentSkillId === item.id) return;
-        currentSkillId = item.id;
-        tileGrid.querySelectorAll('.skill-tile').forEach((t) => {
-          t.classList.toggle('active', t.getAttribute('data-skill-id') === currentSkillId);
+        if (activeSkillId === item.id) return;
+        activeSkillId = item.id;
+        chipCloud.querySelectorAll('.vibe-skill-chip').forEach((c) => {
+          c.classList.toggle('active', c.getAttribute('data-skill-id') === activeSkillId);
         });
-        renderInspector(item);
+        renderSpotlight(item);
       });
-      tileGrid.appendChild(btn);
+      chipCloud.appendChild(btn);
     });
 
-    const activeItem = items.find((i) => i.id === currentSkillId) || items[0];
-    if (activeItem) {
-      currentSkillId = activeItem.id;
-      renderInspector(activeItem);
-    }
+    const selected = visibleSkills.find((s) => s.id === activeSkillId) || visibleSkills[0];
+    if (selected) renderSpotlight(selected);
   }
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const nextTab = btn.getAttribute('data-skills-tab');
-      if (!nextTab || nextTab === currentTab) return;
-      currentTab = nextTab;
-      tabBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-skills-tab') === currentTab));
-      currentSkillId = SKILLS_DATA[currentTab][0]?.id || '';
-      renderGrid();
+  catPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const nextGroup = pill.getAttribute('data-skills-group') || 'all';
+      if (nextGroup === activeGroup) return;
+      activeGroup = nextGroup;
+      catPills.forEach((p) => p.classList.toggle('active', p.getAttribute('data-skills-group') === activeGroup));
+      renderChips();
     });
   });
 
-  renderGrid();
+  renderChips();
 })();
