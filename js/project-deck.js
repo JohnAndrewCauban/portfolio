@@ -1,5 +1,5 @@
 /**
- * Modular 3D Fanned Project Deck, Modal & Text Reveal (v1.0.1)
+ * Modular 3D Fanned Project Deck (rAF Smooth Physics), Modal & Text Reveal (v1.0.5)
  */
 (function () {
   'use strict';
@@ -12,28 +12,122 @@
   const deckCounter = document.getElementById('deckCounter');
 
   if (deckStage && deckCards.length > 0) {
-    // Start with the middle card (index 2) centered so 2 cards fan left & 2 fan right
-    let activeDeckIndex = Math.min(2, deckCards.length - 1);
     const totalCards = deckCards.length;
+    const initialIndex = Math.min(2, totalCards - 1);
 
-    function layoutDeck(direction) {
-      const half = Math.floor(totalCards / 2);
+    let activeDeckIndex = initialIndex;
+    let virtualTarget = initialIndex;
+    let virtualCurrent = initialIndex;
+
+    // Smooth hover tilt state for active card
+    let hoverTiltX = 0;
+    let hoverTiltY = 0;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
+
+    // Drag state
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartTarget = initialIndex;
+    let didDrag = false;
+
+    let rafId = null;
+    let lastTime = performance.now();
+
+    function mod(n, m) {
+      return ((n % m) + m) % m;
+    }
+
+    function renderFrame() {
+      const vw = window.innerWidth;
+      const isMobile = vw <= 768;
+      const isTablet = vw <= 1120 && !isMobile;
+
+      const spreadX = isMobile ? 108 : isTablet ? 190 : 230;
+      const arcY = isMobile ? 6 : 9;
+      const depthZ = isMobile ? 95 : 108;
+      const rotYStep = isMobile ? 7 : 8.5;
+      const rotZStep = isMobile ? 2 : 2.5;
+      const half = totalCards / 2;
 
       deckCards.forEach((card, idx) => {
-        const prevOffset = Number(card.getAttribute('data-offset'));
-        let diff = (idx - activeDeckIndex + totalCards) % totalCards;
-        if (diff > half) diff -= totalCards;
+        // Continuous circular offset in [-2.5, +2.5]
+        let d = mod(idx - virtualCurrent, totalCards);
+        if (d > half) d -= totalCards;
 
-        // Detect wrap-around (-2 <-> +2) so wrapping card arcs cleanly behind others
-        const isWrapping = !Number.isNaN(prevOffset) && Math.abs(diff - prevOffset) > 2;
-        card.classList.toggle('is-wrapping', isWrapping);
-        if (isWrapping) {
-          setTimeout(() => card.classList.remove('is-wrapping'), 460);
+        const a = Math.abs(d);
+        const tx = d * spreadX;
+        const ty = a * a * arcY;
+        const tz = 45 - a * depthZ;
+        const rotY = -d * rotYStep;
+        const rotZ = d * rotZStep;
+        const scale = Math.max(0.72, 1 - a * 0.08);
+
+        // Smooth edge melt at wrap boundary (|d| near 2.5) so cards never snap across
+        let opacity = isMobile ? Math.max(0.08, 1 - a * 0.42) : Math.max(0.68, 1 - a * 0.14);
+        if (a > 2.05) {
+          const edgeT = Math.min(1, (a - 2.05) / 0.45);
+          opacity *= 1 - edgeT * 0.88;
         }
 
-        card.setAttribute('data-offset', String(diff));
-        const isActive = diff === 0;
+        const brightness = Math.max(0.72, 1 - a * 0.085);
+        const zIndex = Math.round(100 - a * 30);
+
+        const isCentered = a < 0.25;
+        const tiltX = isCentered ? hoverTiltX : 0;
+        const tiltY = isCentered ? hoverTiltY : 0;
+        const liftY = isCentered && (Math.abs(tiltX) > 0.1 || Math.abs(tiltY) > 0.1) ? -4 : 0;
+
+        card.style.transform = `translate3d(${tx.toFixed(2)}px, ${(ty + liftY).toFixed(2)}px, ${tz.toFixed(2)}px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${(rotY + tiltY).toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = String(zIndex);
+        card.style.filter = a < 0.05 ? 'none' : `brightness(${brightness.toFixed(3)})`;
+        card.style.pointerEvents = isMobile && a > 1.3 ? 'none' : 'auto';
+      });
+    }
+
+    function tick(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      // Exponential damping: buttery glide (~0.7s settle, zero abrupt snap)
+      const ease = isDragging ? 1 - Math.exp(-26 * dt) : 1 - Math.exp(-7.2 * dt);
+      const tiltEase = 1 - Math.exp(-10 * dt);
+
+      virtualCurrent += (virtualTarget - virtualCurrent) * ease;
+      hoverTiltX += (targetTiltX - hoverTiltX) * tiltEase;
+      hoverTiltY += (targetTiltY - hoverTiltY) * tiltEase;
+
+      const settledPos = Math.abs(virtualTarget - virtualCurrent) < 0.0008;
+      const settledTilt = Math.abs(targetTiltX - hoverTiltX) < 0.01 && Math.abs(targetTiltY - hoverTiltY) < 0.01;
+
+      if (settledPos) virtualCurrent = virtualTarget;
+      if (settledTilt) {
+        hoverTiltX = targetTiltX;
+        hoverTiltY = targetTiltY;
+      }
+
+      renderFrame();
+
+      if (!settledPos || !settledTilt || isDragging) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function ensureAnimating() {
+      if (rafId === null) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function updateDeckMeta(direction) {
+      deckCards.forEach((card, idx) => {
+        const isActive = idx === activeDeckIndex;
         card.classList.toggle('active', isActive);
+        card.setAttribute('data-offset', String(mod(idx - activeDeckIndex + Math.floor(totalCards / 2), totalCards) - Math.floor(totalCards / 2)));
 
         if (isActive && direction) {
           card.classList.remove('is-entering');
@@ -54,14 +148,22 @@
       }
     }
 
-    function setDeckIndex(nextIdx, explicitDirection) {
-      const clamped = ((nextIdx % totalCards) + totalCards) % totalCards;
-      if (clamped !== activeDeckIndex) {
-        const dir = explicitDirection || (nextIdx > activeDeckIndex ? 1 : -1);
-        activeDeckIndex = clamped;
-        layoutDeck(dir);
-      }
+    function stepDeck(delta) {
+      virtualTarget += delta;
+      activeDeckIndex = mod(Math.round(virtualTarget), totalCards);
+      updateDeckMeta(delta > 0 ? 1 : -1);
+      ensureAnimating();
     }
+
+    function goToCard(targetIdx) {
+      const clamped = mod(targetIdx, totalCards);
+      let diff = mod(clamped - mod(Math.round(virtualTarget), totalCards), totalCards);
+      if (diff > totalCards / 2) diff -= totalCards;
+      if (diff === 0) return;
+      stepDeck(diff);
+    }
+
+    window.__setDeckIndex = goToCard;
 
     function pulseNavButton(btn) {
       if (!btn) return;
@@ -70,8 +172,6 @@
       btn.classList.add('is-pressed');
       setTimeout(() => btn.classList.remove('is-pressed'), 220);
     }
-
-    window.__setDeckIndex = setDeckIndex;
 
     // Project Details Modal Controller
     const projectModal = document.getElementById('projectDetailModal');
@@ -152,7 +252,7 @@
         }
         if (e.target.closest('a, button')) return;
         if (idx !== activeDeckIndex) {
-          setDeckIndex(idx);
+          goToCard(idx);
         } else {
           openProjectModal(card.getAttribute('data-target'));
         }
@@ -162,11 +262,32 @@
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           if (idx !== activeDeckIndex) {
-            setDeckIndex(idx);
+            goToCard(idx);
           } else {
             openProjectModal(card.getAttribute('data-target'));
           }
         }
+      });
+
+      card.addEventListener('mousemove', (e) => {
+        if (isDragging) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+
+        if (idx === activeDeckIndex) {
+          targetTiltX = ((y / rect.height) - 0.5) * -7;
+          targetTiltY = ((x / rect.width) - 0.5) * 9;
+          ensureAnimating();
+        }
+      });
+
+      card.addEventListener('mouseleave', () => {
+        targetTiltX = 0;
+        targetTiltY = 0;
+        ensureAnimating();
       });
     });
 
@@ -176,7 +297,7 @@
         const card = btn.closest('.deck-card');
         const idx = card ? Number(card.getAttribute('data-deck-index')) : -1;
         if (!Number.isNaN(idx) && idx >= 0 && idx !== activeDeckIndex) {
-          setDeckIndex(idx);
+          goToCard(idx);
         }
         openProjectModal(btn.getAttribute('data-project-target'));
       });
@@ -184,89 +305,65 @@
 
     deckPrevBtn?.addEventListener('click', () => {
       pulseNavButton(deckPrevBtn);
-      setDeckIndex(activeDeckIndex - 1, -1);
+      stepDeck(-1);
     });
     deckNextBtn?.addEventListener('click', () => {
       pulseNavButton(deckNextBtn);
-      setDeckIndex(activeDeckIndex + 1, 1);
+      stepDeck(1);
     });
 
     deckWrapper?.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
         pulseNavButton(deckPrevBtn);
-        setDeckIndex(activeDeckIndex - 1, -1);
+        stepDeck(-1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         pulseNavButton(deckNextBtn);
-        setDeckIndex(activeDeckIndex + 1, 1);
+        stepDeck(1);
       }
     });
 
-    // Live Drag / Swipe with smooth follow & momentum release
-    let dragStartX = null;
-    let isDragging = false;
-    let didDrag = false;
-
+    // Live Drag / Swipe directly scrubs virtualTarget across the arc
     deckStage.addEventListener('pointerdown', (e) => {
       if (e.target.closest('a, button')) return;
       dragStartX = e.clientX;
+      dragStartTarget = virtualTarget;
       isDragging = true;
       didDrag = false;
       deckStage.classList.add('is-dragging');
+      ensureAnimating();
     });
 
     window.addEventListener('pointermove', (e) => {
-      if (!isDragging || dragStartX === null) return;
+      if (!isDragging) return;
       const dx = e.clientX - dragStartX;
       if (Math.abs(dx) > 6) didDrag = true;
-      const clampedDx = Math.max(-140, Math.min(140, dx));
-      const activeCard = deckCards[activeDeckIndex];
-      if (activeCard) {
-        activeCard.style.transform = `translate3d(${clampedDx * 0.55}px, ${Math.abs(clampedDx) * 0.04}px, 45px) rotateY(${clampedDx * 0.04}deg) rotateZ(${clampedDx * 0.015}deg) scale(1)`;
-      }
+      const cardStride = window.innerWidth <= 768 ? 140 : 220;
+      virtualTarget = dragStartTarget - dx / cardStride;
+      ensureAnimating();
     });
 
-    window.addEventListener('pointerup', (e) => {
-      if (!isDragging || dragStartX === null) return;
-      const dx = e.clientX - dragStartX;
+    function finishDrag() {
+      if (!isDragging) return;
       isDragging = false;
-      dragStartX = null;
       deckStage.classList.remove('is-dragging');
 
-      const activeCard = deckCards[activeDeckIndex];
-      if (activeCard) {
-        activeCard.style.transform = '';
-      }
+      const prevIndex = activeDeckIndex;
+      const snapped = Math.round(virtualTarget);
+      virtualTarget = snapped;
+      activeDeckIndex = mod(snapped, totalCards);
+      const dir = snapped === prevIndex ? 0 : snapped > prevIndex ? 1 : -1;
+      updateDeckMeta(dir);
+      ensureAnimating();
+    }
 
-      if (Math.abs(dx) > 45) {
-        setDeckIndex(dx < 0 ? activeDeckIndex + 1 : activeDeckIndex - 1, dx < 0 ? 1 : -1);
-      }
-    });
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
+    window.addEventListener('resize', renderFrame, { passive: true });
 
-    // Subtle 3D tilt when hovering the centered active card
-    deckCards.forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        if (isDragging) return;
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mx', `${x}px`);
-        card.style.setProperty('--my', `${y}px`);
-
-        if (card.classList.contains('active')) {
-          const rx = ((y / rect.height) - 0.5) * -7;
-          const ry = ((x / rect.width) - 0.5) * 9;
-          card.style.transform = `translate3d(0px, -4px, 55px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.015)`;
-        }
-      });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    });
-
-    layoutDeck();
+    updateDeckMeta(0);
+    renderFrame();
   }
 
   // Word-by-word blur-to-sharp reveal for plain-text section descriptions
