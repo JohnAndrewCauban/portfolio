@@ -407,6 +407,18 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
+.deck-logo-slot.has-logo-dark {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #141414;
+  padding: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.deck-logo-slot.has-logo-dark img {
+  object-fit: cover;
+}
+
 .deck-view-details-btn {
   appearance: none;
   border: 1px solid rgba(255, 255, 255, 0.16);
