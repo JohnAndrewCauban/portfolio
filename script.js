@@ -246,6 +246,26 @@
         resetBtn.classList.add('active');
       }
     }
+
+    // Sync 3D Deck cards with skill filter
+    const allDeckCards = document.querySelectorAll('.deck-card');
+    let firstDeckMatchIdx = -1;
+    allDeckCards.forEach((dCard, idx) => {
+      const dTechs = (dCard.getAttribute('data-techs') || '').split(',').map((t) => t.trim().toLowerCase());
+      if (!techFilter || techFilter === 'all') {
+        dCard.classList.remove('highlighted', 'dimmed');
+      } else if (dTechs.includes(techFilter.toLowerCase())) {
+        dCard.classList.add('highlighted');
+        dCard.classList.remove('dimmed');
+        if (firstDeckMatchIdx === -1) firstDeckMatchIdx = idx;
+      } else {
+        dCard.classList.remove('highlighted');
+        dCard.classList.add('dimmed');
+      }
+    });
+    if (firstDeckMatchIdx !== -1 && typeof window.__setDeckIndex === 'function') {
+      window.__setDeckIndex(firstDeckMatchIdx);
+    }
   }
 
   skillPills.forEach((pill) => {
@@ -873,20 +893,109 @@
         playTick(580, 0.035, 'sine');
       }
     }
+    window.__setDeckIndex = setDeckIndex;
+
+    // Project Details Modal Controller
+    const projectModal = document.getElementById('projectDetailModal');
+    const projectModalBackdrop = document.getElementById('projectModalBackdrop');
+    const projectModalCloseBtn = document.getElementById('projectModalCloseBtn');
+    const projectModalBody = document.getElementById('projectModalBody');
+    const projectModalEyebrow = document.getElementById('projectModalEyebrow');
+    const projectsVault = document.getElementById('projectsContainer');
+    let mountedProjectCard = null;
+    let mountedPlaceholder = null;
+
+    function openProjectModal(projectId) {
+      const targetCard = projectId ? document.getElementById(projectId) : null;
+      if (!targetCard || !projectModal || !projectModalBody) return;
+
+      closeProjectModal();
+
+      mountedPlaceholder = document.createComment('mounted-project-placeholder');
+      targetCard.parentNode?.insertBefore(mountedPlaceholder, targetCard);
+      mountedProjectCard = targetCard;
+
+      const idxLabel = targetCard.querySelector('.project-index')?.textContent?.trim() || '';
+      const catLabel = targetCard.querySelector('.project-category')?.textContent?.trim() || 'Project Details';
+      if (projectModalEyebrow) {
+        projectModalEyebrow.textContent = idxLabel ? `${idxLabel} · ${catLabel}` : catLabel;
+      }
+
+      targetCard.classList.add('reveal-visible');
+      projectModalBody.appendChild(targetCard);
+      projectModalBody.scrollTop = 0;
+      projectModal.classList.remove('hidden');
+      projectModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      playTick(720, 0.05, 'triangle');
+    }
+
+    function closeProjectModal() {
+      if (!projectModal || projectModal.classList.contains('hidden')) return;
+
+      if (mountedProjectCard) {
+        // Stop any playing YouTube embeds cleanly
+        mountedProjectCard.querySelectorAll('iframe').forEach((iframe) => {
+          const currentSrc = iframe.getAttribute('src');
+          if (currentSrc) iframe.setAttribute('src', currentSrc);
+        });
+
+        if (mountedPlaceholder && mountedPlaceholder.parentNode) {
+          mountedPlaceholder.parentNode.insertBefore(mountedProjectCard, mountedPlaceholder);
+          mountedPlaceholder.remove();
+        } else if (projectsVault) {
+          projectsVault.appendChild(mountedProjectCard);
+        }
+        mountedProjectCard = null;
+        mountedPlaceholder = null;
+      }
+
+      projectModal.classList.add('hidden');
+      projectModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    projectModalBackdrop?.addEventListener('click', closeProjectModal);
+    projectModalCloseBtn?.addEventListener('click', closeProjectModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && projectModal && !projectModal.classList.contains('hidden')) {
+        const lightbox = document.getElementById('imageLightboxModal');
+        if (lightbox && !lightbox.classList.contains('hidden')) return;
+        closeProjectModal();
+      }
+    });
 
     deckCards.forEach((card, idx) => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('a, button')) return;
         if (idx !== activeDeckIndex) {
           setDeckIndex(idx);
+        } else {
+          openProjectModal(card.getAttribute('data-target'));
         }
       });
 
       card.addEventListener('keydown', (e) => {
-        if ((e.key === 'Enter' || e.key === ' ') && idx !== activeDeckIndex) {
+        if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
+          if (idx !== activeDeckIndex) {
+            setDeckIndex(idx);
+          } else {
+            openProjectModal(card.getAttribute('data-target'));
+          }
+        }
+      });
+    });
+
+    document.querySelectorAll('.deck-view-details-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = btn.closest('.deck-card');
+        const idx = card ? Number(card.getAttribute('data-deck-index')) : -1;
+        if (!Number.isNaN(idx) && idx >= 0 && idx !== activeDeckIndex) {
           setDeckIndex(idx);
         }
+        openProjectModal(btn.getAttribute('data-project-target'));
       });
     });
 
@@ -924,28 +1033,6 @@
       if (Math.abs(dx) > 45) {
         setDeckIndex(dx < 0 ? activeDeckIndex + 1 : activeDeckIndex - 1);
       }
-    });
-
-    // Jump to full project showcase card
-    document.querySelectorAll('.deck-inspect-btn').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const targetId = btn.getAttribute('data-scroll-target');
-        const targetEl = targetId ? document.getElementById(targetId) : null;
-        if (!targetEl) return;
-
-        const headerOffset = 92;
-        const targetY = targetEl.getBoundingClientRect().top + window.pageYOffset - headerOffset;
-        if (typeof smoothScrollToY === 'function') {
-          smoothScrollToY(targetY, 750);
-        } else {
-          window.scrollTo({ top: targetY, behavior: 'smooth' });
-        }
-
-        targetEl.classList.add('deck-pulse');
-        playTick(720, 0.05, 'triangle');
-        setTimeout(() => targetEl.classList.remove('deck-pulse'), 1800);
-      });
     });
 
     window.addEventListener('resize', layoutDeck, { passive: true });
