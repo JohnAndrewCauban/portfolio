@@ -146,6 +146,10 @@
 
     deckCards.forEach((card, idx) => {
       card.addEventListener('click', (e) => {
+        if (didDrag) {
+          didDrag = false;
+          return;
+        }
         if (e.target.closest('a, button')) return;
         if (idx !== activeDeckIndex) {
           setDeckIndex(idx);
@@ -199,15 +203,28 @@
       }
     });
 
-    // Drag / Swipe support
+    // Live Drag / Swipe with smooth follow & momentum release
     let dragStartX = null;
     let isDragging = false;
+    let didDrag = false;
 
     deckStage.addEventListener('pointerdown', (e) => {
       if (e.target.closest('a, button')) return;
       dragStartX = e.clientX;
       isDragging = true;
+      didDrag = false;
       deckStage.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging || dragStartX === null) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 6) didDrag = true;
+      const clampedDx = Math.max(-140, Math.min(140, dx));
+      const activeCard = deckCards[activeDeckIndex];
+      if (activeCard) {
+        activeCard.style.transform = `translate3d(${clampedDx * 0.55}px, ${Math.abs(clampedDx) * 0.04}px, 45px) rotateY(${clampedDx * 0.04}deg) rotateZ(${clampedDx * 0.015}deg) scale(1)`;
+      }
     });
 
     window.addEventListener('pointerup', (e) => {
@@ -217,22 +234,40 @@
       dragStartX = null;
       deckStage.classList.remove('is-dragging');
 
-      if (Math.abs(dx) > 45) {
-        setDeckIndex(dx < 0 ? activeDeckIndex + 1 : activeDeckIndex - 1);
+      const activeCard = deckCards[activeDeckIndex];
+      if (activeCard) {
+        activeCard.style.transform = '';
       }
+
+      if (Math.abs(dx) > 45) {
+        setDeckIndex(dx < 0 ? activeDeckIndex + 1 : activeDeckIndex - 1, dx < 0 ? 1 : -1);
+      }
+    });
+
+    // Subtle 3D tilt when hovering the centered active card
+    deckCards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        if (isDragging) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+
+        if (card.classList.contains('active')) {
+          const rx = ((y / rect.height) - 0.5) * -7;
+          const ry = ((x / rect.width) - 0.5) * 9;
+          card.style.transform = `translate3d(0px, -4px, 55px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.015)`;
+        }
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
     });
 
     layoutDeck();
   }
-
-  // Mouse-tracking radial spotlight on deck cards
-  document.querySelectorAll('.deck-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    });
-  });
 
   // Word-by-word blur-to-sharp reveal for plain-text section descriptions
   const wordTargets = document.querySelectorAll('.section-desc');
