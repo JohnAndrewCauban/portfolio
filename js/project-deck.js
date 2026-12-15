@@ -13,7 +13,7 @@
 
   if (deckStage && deckCards.length > 0) {
     const totalCards = deckCards.length;
-    const initialIndex = Math.min(2, totalCards - 1);
+    const initialIndex = 0;
 
     let activeDeckIndex = initialIndex;
     let virtualTarget = initialIndex;
