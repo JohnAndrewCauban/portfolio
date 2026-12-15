@@ -806,4 +806,180 @@
       revealObserver.observe(el);
     });
   }
+
+  // -------------------------------------------------------------------------
+  // 10. v1.0.1 — 3D Fanned Project Deck, Spotlight Glow & Word Reveal
+  // -------------------------------------------------------------------------
+  const deckWrapper = document.getElementById('projectDeckWrapper');
+  const deckStage = document.getElementById('projectDeckStage');
+  const deckCards = Array.from(document.querySelectorAll('.deck-card'));
+  const deckPrevBtn = document.getElementById('deckPrevBtn');
+  const deckNextBtn = document.getElementById('deckNextBtn');
+  const deckCounter = document.getElementById('deckCounter');
+
+  if (deckStage && deckCards.length > 0) {
+    let activeDeckIndex = 0;
+    const totalCards = deckCards.length;
+
+    function layoutDeck() {
+      const isMobile = window.innerWidth <= 768;
+      const spreadX = isMobile ? 115 : 220;
+      const farSpreadX = isMobile ? 195 : 375;
+
+      deckCards.forEach((card, idx) => {
+        const offset = idx - activeDeckIndex;
+        const abs = Math.abs(offset);
+        const sign = offset < 0 ? -1 : 1;
+
+        card.classList.toggle('active', offset === 0);
+
+        if (offset === 0) {
+          card.style.transform = 'translate3d(0px, 0px, 40px) rotateY(0deg) scale(1)';
+          card.style.opacity = '1';
+          card.style.zIndex = '10';
+          card.style.filter = 'none';
+          card.style.pointerEvents = 'auto';
+        } else if (abs === 1) {
+          card.style.transform = `translate3d(${sign * spreadX}px, 8px, -90px) rotateY(${-sign * 14}deg) scale(0.88)`;
+          card.style.opacity = isMobile ? '0.52' : '0.72';
+          card.style.zIndex = '6';
+          card.style.filter = 'brightness(0.86)';
+          card.style.pointerEvents = 'auto';
+        } else if (abs === 2) {
+          card.style.transform = `translate3d(${sign * farSpreadX}px, 16px, -190px) rotateY(${-sign * 22}deg) scale(0.75)`;
+          card.style.opacity = isMobile ? '0.16' : '0.35';
+          card.style.zIndex = '3';
+          card.style.filter = 'brightness(0.72)';
+          card.style.pointerEvents = isMobile ? 'none' : 'auto';
+        } else {
+          card.style.transform = `translate3d(${sign * (farSpreadX + 100)}px, 24px, -260px) rotateY(${-sign * 26}deg) scale(0.66)`;
+          card.style.opacity = '0';
+          card.style.zIndex = '1';
+          card.style.pointerEvents = 'none';
+        }
+      });
+
+      if (deckCounter) {
+        const activeTitle = deckCards[activeDeckIndex]?.querySelector('.deck-card-title')?.textContent?.trim() || 'Project';
+        deckCounter.textContent = `${activeTitle} · ${activeDeckIndex + 1} / ${totalCards}`;
+      }
+    }
+
+    function setDeckIndex(nextIdx) {
+      const clamped = ((nextIdx % totalCards) + totalCards) % totalCards;
+      if (clamped !== activeDeckIndex) {
+        activeDeckIndex = clamped;
+        layoutDeck();
+        playTick(580, 0.035, 'sine');
+      }
+    }
+
+    deckCards.forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        if (idx !== activeDeckIndex) {
+          setDeckIndex(idx);
+        }
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && idx !== activeDeckIndex) {
+          e.preventDefault();
+          setDeckIndex(idx);
+        }
+      });
+    });
+
+    deckPrevBtn?.addEventListener('click', () => setDeckIndex(activeDeckIndex - 1));
+    deckNextBtn?.addEventListener('click', () => setDeckIndex(activeDeckIndex + 1));
+
+    deckWrapper?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setDeckIndex(activeDeckIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setDeckIndex(activeDeckIndex + 1);
+      }
+    });
+
+    // Drag / Swipe support
+    let dragStartX = null;
+    let isDragging = false;
+
+    deckStage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a, button')) return;
+      dragStartX = e.clientX;
+      isDragging = true;
+      deckStage.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!isDragging || dragStartX === null) return;
+      const dx = e.clientX - dragStartX;
+      isDragging = false;
+      dragStartX = null;
+      deckStage.classList.remove('is-dragging');
+
+      if (Math.abs(dx) > 45) {
+        setDeckIndex(dx < 0 ? activeDeckIndex + 1 : activeDeckIndex - 1);
+      }
+    });
+
+    // Jump to full project showcase card
+    document.querySelectorAll('.deck-inspect-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const targetId = btn.getAttribute('data-scroll-target');
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (!targetEl) return;
+
+        const headerOffset = 92;
+        const targetY = targetEl.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+        if (typeof smoothScrollToY === 'function') {
+          smoothScrollToY(targetY, 750);
+        } else {
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+
+        targetEl.classList.add('deck-pulse');
+        playTick(720, 0.05, 'triangle');
+        setTimeout(() => targetEl.classList.remove('deck-pulse'), 1800);
+      });
+    });
+
+    window.addEventListener('resize', layoutDeck, { passive: true });
+    layoutDeck();
+  }
+
+  // Mouse-tracking radial spotlight on deck cards & project cards
+  document.querySelectorAll('.deck-card, .project-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // Word-by-word blur-to-sharp reveal for plain-text section descriptions
+  const wordTargets = document.querySelectorAll('.section-desc');
+  if (wordTargets.length > 0 && 'IntersectionObserver' in window) {
+    const wordObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.word-reveal').forEach((w) => w.classList.add('is-visible'));
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    wordTargets.forEach((el) => {
+      if (el.children.length > 0) return;
+      const words = el.textContent.trim().split(/\s+/);
+      el.innerHTML = words
+        .map((word, i) => `<span class="word-reveal" style="--word-delay:${Math.min(i * 28, 420)}ms">${word}</span>`)
+        .join(' ');
+      wordObserver.observe(el);
+    });
+  }
 })();

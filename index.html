@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261215f" />
+  <link rel="stylesheet" href="styles.css?v=20261215g" />
 </head>
 <body>
   <!-- Scroll Reading Progress Bar -->
@@ -24,6 +24,7 @@
   <!-- Background Noise & Glow -->
   <div class="ambient-glow glow-1"></div>
   <div class="ambient-glow glow-2"></div>
+  <div class="ambient-light-rays" aria-hidden="true"></div>
 
   <!-- Header Navigation -->
   <header class="site-header">
@@ -373,14 +374,148 @@
         </div>
         <div class="media-hint-badge">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-          <span>5 Projects · Interactive Previews &amp; Demos</span>
+          <span>5 Projects · Drag Deck or Inspect Below</span>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Fanned Project Deck (Inspired by Theo Cedric Chan) -->
+      <div class="project-deck-wrapper" id="projectDeckWrapper" tabindex="0" aria-label="Interactive 3D Project Deck">
+        <div class="project-deck-hint">
+          <span>Drag, click a side card, or use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> keys</span>
+        </div>
+
+        <div class="project-deck-stage" id="projectDeckStage">
+          <!-- Card 01: ZenTrainer -->
+          <div class="deck-card active" data-deck-index="0" data-target="project-zentrainer" data-accent="crimson" role="button" tabindex="0">
+            <div class="deck-card-glow" aria-hidden="true"></div>
+            <div class="deck-card-top">
+              <span class="deck-index">01</span>
+              <span class="deck-status-pill">Systems &amp; Modding</span>
+            </div>
+            <h3 class="deck-card-title">ZenTrainer</h3>
+            <p class="deck-card-sub">Battle Realms Live Memory Mod &amp; Trainer</p>
+            <p class="deck-card-desc">Process hooking, multi-level pointer traversal, and real-time memory locking for Battle Realms RTS.</p>
+            <div class="deck-card-tags">
+              <span>Java</span>
+              <span>Memory Offsets</span>
+              <span>Reverse Eng.</span>
+            </div>
+            <div class="deck-card-actions">
+              <button type="button" class="deck-inspect-btn" data-scroll-target="project-zentrainer">
+                Inspect Demos &amp; Video &darr;
+              </button>
+              <a href="https://github.com/JohnAndrewCauban/ZenTrainer" target="_blank" rel="noopener noreferrer" class="deck-code-link">Code &nearr;</a>
+            </div>
+          </div>
+
+          <!-- Card 02: AERCS -->
+          <div class="deck-card" data-deck-index="1" data-target="project-aercs" data-accent="emerald" role="button" tabindex="0">
+            <div class="deck-card-glow" aria-hidden="true"></div>
+            <div class="deck-card-top">
+              <span class="deck-index">02</span>
+              <span class="deck-status-pill">Capstone · Live System</span>
+            </div>
+            <h3 class="deck-card-title">AERCS</h3>
+            <p class="deck-card-sub">Accreditation Evidence Repository System</p>
+            <p class="deck-card-desc">Centralized academic evidence tracking, multi-role workflows, and structured document repositories.</p>
+            <div class="deck-card-tags">
+              <span>React</span>
+              <span>Supabase</span>
+              <span>Django</span>
+            </div>
+            <div class="deck-card-actions">
+              <button type="button" class="deck-inspect-btn" data-scroll-target="project-aercs">
+                Inspect Demos &amp; Video &darr;
+              </button>
+              <a href="https://github.com/JohnAndrewCauban/AERCS" target="_blank" rel="noopener noreferrer" class="deck-code-link">Code &nearr;</a>
+            </div>
+          </div>
+
+          <!-- Card 03: Citélle -->
+          <div class="deck-card" data-deck-index="2" data-target="project-citelle" data-accent="amber" role="button" tabindex="0">
+            <div class="deck-card-glow" aria-hidden="true"></div>
+            <div class="deck-card-top">
+              <span class="deck-index">03</span>
+              <span class="deck-status-pill">Enterprise Cloud</span>
+            </div>
+            <h3 class="deck-card-title">Citélle</h3>
+            <p class="deck-card-sub">Hotel Reservation System · ServiceNow</p>
+            <p class="deck-card-desc">ServiceNow scoped application with automated reservation state flows, GlideRecord logic, and RBAC.</p>
+            <div class="deck-card-tags">
+              <span>ServiceNow</span>
+              <span>JavaScript</span>
+              <span>RBAC</span>
+            </div>
+            <div class="deck-card-actions">
+              <button type="button" class="deck-inspect-btn" data-scroll-target="project-citelle">
+                Inspect Demos &amp; Video &darr;
+              </button>
+              <a href="https://github.com/JohnAndrewCauban/hotel-reservation-system" target="_blank" rel="noopener noreferrer" class="deck-code-link">Code &nearr;</a>
+            </div>
+          </div>
+
+          <!-- Card 04: BandSpace -->
+          <div class="deck-card" data-deck-index="3" data-target="project-bandspace" data-accent="violet" role="button" tabindex="0">
+            <div class="deck-card-glow" aria-hidden="true"></div>
+            <div class="deck-card-top">
+              <span class="deck-index">04</span>
+              <span class="deck-status-pill">Booking Platform</span>
+            </div>
+            <h3 class="deck-card-title">BandSpace</h3>
+            <p class="deck-card-sub">Rehearsal Studio Booking Platform</p>
+            <p class="deck-card-desc">Web and companion app for studio availability, reservation scheduling, and admin/staff management.</p>
+            <div class="deck-card-tags">
+              <span>Java</span>
+              <span>Android</span>
+              <span>SQLite</span>
+            </div>
+            <div class="deck-card-actions">
+              <button type="button" class="deck-inspect-btn" data-scroll-target="project-bandspace">
+                Inspect Demos &amp; Video &darr;
+              </button>
+              <a href="https://github.com/JohnAndrewCauban/IT342-Cauban-BandSpace" target="_blank" rel="noopener noreferrer" class="deck-code-link">Code &nearr;</a>
+            </div>
+          </div>
+
+          <!-- Card 05: TranCIT -->
+          <div class="deck-card" data-deck-index="4" data-target="project-trancit" data-accent="sky" role="button" tabindex="0">
+            <div class="deck-card-glow" aria-hidden="true"></div>
+            <div class="deck-card-top">
+              <span class="deck-index">05</span>
+              <span class="deck-status-pill">Civic Web App</span>
+            </div>
+            <h3 class="deck-card-title">TranCIT</h3>
+            <p class="deck-card-sub">Student Transit Guide for Cebu</p>
+            <p class="deck-card-desc">Jeepney route directory, fare tables, campus pickup landmarks, and commute profiles for CIT-U students.</p>
+            <div class="deck-card-tags">
+              <span>Django</span>
+              <span>Python</span>
+              <span>HTML/CSS</span>
+            </div>
+            <div class="deck-card-actions">
+              <button type="button" class="deck-inspect-btn" data-scroll-target="project-trancit">
+                Inspect Demos &amp; UI &darr;
+              </button>
+              <a href="https://github.com/JohnAndrewCauban/TranCIT-Student-Transit-Guide" target="_blank" rel="noopener noreferrer" class="deck-code-link">Code &nearr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-deck-controls">
+          <button type="button" class="deck-nav-btn" id="deckPrevBtn" aria-label="Previous project card">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="deck-counter-pill" id="deckCounter">ZenTrainer &middot; 1 / 5</div>
+          <button type="button" class="deck-nav-btn" id="deckNextBtn" aria-label="Next project card">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
         </div>
       </div>
 
       <div class="projects-list" id="projectsContainer">
 
         <!-- PROJECT 01: ZenTrainer (Battle Realms Mod & Trainer) -->
-        <article class="project-card" data-techs="Java,Memory Offsets,Reverse Engineering,Git">
+        <article class="project-card" id="project-zentrainer" data-techs="Java,Memory Offsets,Reverse Engineering,Git">
           <div class="project-header">
             <div class="project-meta">
               <span class="project-index">01</span>
@@ -535,7 +670,7 @@ Battle Realms Zen Trainer (v1.59.1) - SINGLE PLAYER ONLY
         </article>
 
         <!-- PROJECT 02: AERCS -->
-        <article class="project-card" data-techs="React,Supabase,Python,Django,Git">
+        <article class="project-card" id="project-aercs" data-techs="React,Supabase,Python,Django,Git">
           <div class="project-header">
             <div class="project-meta">
               <span class="project-index">02</span>
@@ -670,7 +805,7 @@ Battle Realms Zen Trainer (v1.59.1) - SINGLE PLAYER ONLY
         </article>
 
         <!-- PROJECT 03: Citélle (Hotel Reservation System) -->
-        <article class="project-card" data-techs="ServiceNow,JavaScript,Git">
+        <article class="project-card" id="project-citelle" data-techs="ServiceNow,JavaScript,Git">
           <div class="project-header">
             <div class="project-meta">
               <span class="project-index">03</span>
@@ -775,7 +910,7 @@ Battle Realms Zen Trainer (v1.59.1) - SINGLE PLAYER ONLY
         </article>
 
         <!-- PROJECT 04: BandSpace -->
-        <article class="project-card" data-techs="Android Studio,Java,Git">
+        <article class="project-card" id="project-bandspace" data-techs="Android Studio,Java,Git">
           <div class="project-header">
             <div class="project-meta">
               <span class="project-index">04</span>
@@ -913,7 +1048,7 @@ Battle Realms Zen Trainer (v1.59.1) - SINGLE PLAYER ONLY
         </article>
 
         <!-- PROJECT 05: TranCIT -->
-        <article class="project-card" data-techs="Django,Python,HTML/CSS,Git">
+        <article class="project-card" id="project-trancit" data-techs="Django,Python,HTML/CSS,Git">
           <div class="project-header">
             <div class="project-meta">
               <span class="project-index">05</span>
