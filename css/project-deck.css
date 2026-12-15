@@ -46,6 +46,47 @@
   animation: paneReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Smooth Screenshot Carousel Next / Prev Transitions */
+.carousel-slide.active.slide-enter-next {
+  animation: carouselSlideNext 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.carousel-slide.active.slide-enter-prev {
+  animation: carouselSlidePrev 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes carouselSlideNext {
+  from {
+    opacity: 0;
+    transform: translateX(26px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes carouselSlidePrev {
+  from {
+    opacity: 0;
+    transform: translateX(-26px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.carousel-prev,
+.carousel-next {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, color 0.2s ease !important;
+}
+
+.carousel-prev:active,
+.carousel-next:active {
+  transform: scale(0.92);
+}
+
 @keyframes paneReveal {
   from {
     opacity: 0;

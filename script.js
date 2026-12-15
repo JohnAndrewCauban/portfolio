@@ -337,13 +337,21 @@
     const zoomBtn = carousel.querySelector('.carousel-zoom-btn');
     let currentSlide = 0;
 
-    function showSlide(index) {
+    function showSlide(index, direction) {
+      const prevIndex = currentSlide;
       if (index < 0) index = slides.length - 1;
       if (index >= slides.length) index = 0;
+      const dir = direction || (index >= prevIndex ? 1 : -1);
       currentSlide = index;
 
       slides.forEach((s, i) => {
-        s.classList.toggle('active', i === currentSlide);
+        s.classList.remove('slide-enter-next', 'slide-enter-prev');
+        const isActive = i === currentSlide;
+        s.classList.toggle('active', isActive);
+        if (isActive) {
+          void s.offsetWidth;
+          s.classList.add(dir > 0 ? 'slide-enter-next' : 'slide-enter-prev');
+        }
       });
       dots.forEach((d, i) => {
         d.classList.toggle('active', i === currentSlide);
@@ -352,10 +360,10 @@
     }
 
     if (nextBtn) {
-      nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+      nextBtn.addEventListener('click', () => showSlide(currentSlide + 1, 1));
     }
     if (prevBtn) {
-      prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+      prevBtn.addEventListener('click', () => showSlide(currentSlide - 1, -1));
     }
     dots.forEach((dot) => {
       dot.addEventListener('click', () => {
