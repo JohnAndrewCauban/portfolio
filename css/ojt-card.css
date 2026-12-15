@@ -1,9 +1,8 @@
 /* =========================================================================
-   Modular OJT & Internship Readiness — Clean Two-Card Bento Layout (v1.0.10)
-   Matches Skills Bento & Leadership glass cards with zero nested box clutter
+   Modular OJT & Internship Readiness — Editorial Split + 4-Col Strip (v1.0.11)
+   Airy editorial pitch + compact Direct Connection card + 4-col glass strip
    ========================================================================= */
 
-/* Dissolve giant outer box so Left & Right sit as 2 balanced Glass Bento Cards */
 #ojt-info .ojt-card {
   background: transparent;
   border: none;
@@ -18,83 +17,52 @@
   display: none;
 }
 
+/* Balanced Top Split: Open Editorial Pitch (Left) + Snug Glass Card (Right) */
 #ojt-info .ojt-grid {
   display: grid;
-  grid-template-columns: 1.38fr 0.92fr;
-  gap: 24px;
-  align-items: stretch;
+  grid-template-columns: 1.25fr 0.92fr;
+  gap: 40px;
+  align-items: center;
 }
 
-/* Left Bento Card: Pitch + 2x2 Parameters */
 #ojt-info .ojt-main {
-  position: relative;
-  border-radius: 22px;
-  padding: 34px;
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.24);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-#ojt-info .ojt-main:hover {
-  border-color: var(--card-border-hover);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 6px 0;
 }
 
 #ojt-info .ojt-heading {
-  letter-spacing: -0.02em;
-  margin-bottom: 14px;
+  font-size: clamp(1.85rem, 3.1vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
 }
 
-#ojt-info .ojt-parameters {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 26px;
+#ojt-info .ojt-text {
+  max-width: 56ch;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin-bottom: 0;
 }
 
-#ojt-info .param-box {
-  border-radius: 14px;
-  padding: 15px 16px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--card-border);
-  transition:
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s ease,
-    background 0.25s ease;
-}
-
-#ojt-info .param-box:hover {
-  transform: translateY(-2px);
-  border-color: rgba(52, 211, 153, 0.38);
-  background: rgba(52, 211, 153, 0.06);
-}
-
-#ojt-info .param-title {
-  display: block;
-  margin-bottom: 5px;
-  letter-spacing: 0.07em;
-}
-
-/* Right Bento Card: Direct Connection (Emerald Glass Accent, Tight Spacing) */
+/* Snug Right Emerald Glass Card (No empty vertical stretch) */
 #ojt-info .ojt-action-box {
   position: relative;
   border-radius: 22px;
-  padding: 30px;
-  border: 1px solid rgba(52, 211, 153, 0.26);
-  background: linear-gradient(155deg, rgba(16, 42, 30, 0.72) 0%, rgba(11, 17, 14, 0.9) 100%);
+  padding: 26px;
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  background: linear-gradient(155deg, rgba(16, 42, 30, 0.72) 0%, rgba(11, 17, 14, 0.92) 100%);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 20px;
+  gap: 16px;
   overflow: hidden;
+  align-self: center;
 }
 
 #ojt-info .ojt-action-box::before {
@@ -102,10 +70,10 @@
   position: absolute;
   top: -65px;
   right: -65px;
-  width: 200px;
-  height: 200px;
+  width: 190px;
+  height: 190px;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(52, 211, 153, 0.2) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.22) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -115,7 +83,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 0;
+  margin: 0;
 }
 
 #ojt-info .box-title::before {
@@ -131,7 +99,7 @@
 #ojt-info .box-sub {
   position: relative;
   z-index: 1;
-  margin: -10px 0 0;
+  margin: -8px 0 0;
 }
 
 #ojt-info .contact-quick-list {
@@ -144,7 +112,7 @@
 }
 
 #ojt-info .quick-item {
-  padding: 11px 14px;
+  padding: 10px 14px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -183,19 +151,42 @@
   border-color: var(--accent);
 }
 
+/* Full-Width 4-Column Parameter Glass Strip Underneath */
+#ojt-info .ojt-parameters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+
+#ojt-info .param-box {
+  border-radius: 16px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+#ojt-info .param-box:hover {
+  transform: translateY(-3px);
+  border-color: rgba(52, 211, 153, 0.38);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+#ojt-info .param-title {
+  letter-spacing: 0.08em;
+}
+
 /* Light Mode Harmony */
-[data-theme="light"] #ojt-info .ojt-main {
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.07);
-}
-
-[data-theme="light"] #ojt-info .param-box {
-  background: rgba(15, 23, 42, 0.03);
-}
-
-[data-theme="light"] #ojt-info .param-box:hover {
-  background: rgba(16, 185, 129, 0.08);
-}
-
 [data-theme="light"] #ojt-info .ojt-action-box {
   background: linear-gradient(155deg, rgba(236, 253, 245, 0.92) 0%, rgba(255, 255, 255, 0.97) 100%);
   border-color: rgba(16, 185, 129, 0.28);
@@ -212,15 +203,25 @@
   border-color: rgba(16, 185, 129, 0.34);
 }
 
+[data-theme="light"] #ojt-info .param-box:hover {
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
 /* Responsive */
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
+  #ojt-info .ojt-parameters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
   #ojt-info .ojt-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
-  #ojt-info .ojt-main,
   #ojt-info .ojt-action-box {
-    padding: 24px;
+    padding: 22px;
     border-radius: 18px;
   }
 }
