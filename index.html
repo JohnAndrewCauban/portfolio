@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="css/project-deck.css?v=1.0.14" />
   <link rel="stylesheet" href="css/skills-matrix.css?v=1.0.8" />
   <link rel="stylesheet" href="css/ojt-card.css?v=1.0.11" />
-  <link rel="stylesheet" href="css/leadership-cards.css?v=1.0.18" />
+  <link rel="stylesheet" href="css/leadership-cards.css?v=1.0.19" />
 </head>
 
 <body>
@@ -1466,40 +1466,70 @@ Battle Realms Zen Trainer (v1.59.1) - SINGLE PLAYER ONLY
       </div>
 
       <div class="leadership-grid">
-        <div class="leadership-card">
-          <div class="card-meta">
-            <span class="lead-role">Head of Security &amp; Control</span>
-            <span class="lead-year">2025 — 2026</span>
-          </div>
-          <h3 class="lead-org">University COMELEC Committee — CIT-U</h3>
-          <p class="lead-desc">
-            Directed logistical safety protocols, coordinated room reservations, and managed crowd security for
-            university-wide student election operations, handling high-responsibility environments under tight
-            schedules.
-          </p>
-          <div class="lead-skills">
-            <span class="lead-tag">Logistics Planning</span>
-            <span class="lead-tag">Crisis Management</span>
-            <span class="lead-tag">Cross-Team Coordination</span>
+        <div class="leadership-card is-open">
+          <button type="button" class="lead-trigger" aria-expanded="true">
+            <div class="lead-trigger-left">
+              <span class="lead-index-badge">01</span>
+              <div class="lead-title-group">
+                <span class="lead-role">Head of Security &amp; Control</span>
+                <h3 class="lead-org">University COMELEC Committee — CIT-U</h3>
+              </div>
+            </div>
+            <div class="lead-trigger-right">
+              <span class="lead-year">2025 — 2026</span>
+              <span class="lead-chevron-btn" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </div>
+          </button>
+          <div class="lead-drawer">
+            <div class="lead-drawer-inner">
+              <div class="lead-drawer-divider"></div>
+              <p class="lead-desc">
+                Directed logistical safety protocols, coordinated room reservations, and managed crowd security for
+                university-wide student election operations, handling high-responsibility environments under tight
+                schedules.
+              </p>
+              <div class="lead-skills">
+                <span class="lead-tag">Logistics Planning</span>
+                <span class="lead-tag">Crisis Management</span>
+                <span class="lead-tag">Cross-Team Coordination</span>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="leadership-card">
-          <div class="card-meta">
-            <span class="lead-role">School Journalist &amp; Radio Broadcaster</span>
-            <span class="lead-year">2015 — 2023</span>
-          </div>
-          <h3 class="lead-org">Broadcasting &amp; Media Guild</h3>
-          <p class="lead-desc">
-            Awarded <strong>Best Male Anchor (2015–2017)</strong> and <strong>Best News Presenter (2018–2023)</strong>,
-            and qualified for <strong>Regional competition in 2016</strong>. Researched and delivered news scripts,
-            anchored live campus broadcasts, and covered major school events.
-          </p>
-          <div class="lead-skills">
-            <span class="lead-tag">Regional Qualifier (2016)</span>
-            <span class="lead-tag">Public Speaking</span>
-            <span class="lead-tag">Script Writing</span>
-            <span class="lead-tag">Rapid Information Synthesis</span>
+          <button type="button" class="lead-trigger" aria-expanded="false">
+            <div class="lead-trigger-left">
+              <span class="lead-index-badge">02</span>
+              <div class="lead-title-group">
+                <span class="lead-role">School Journalist &amp; Radio Broadcaster</span>
+                <h3 class="lead-org">Broadcasting &amp; Media Guild</h3>
+              </div>
+            </div>
+            <div class="lead-trigger-right">
+              <span class="lead-year">2015 — 2023</span>
+              <span class="lead-chevron-btn" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </div>
+          </button>
+          <div class="lead-drawer">
+            <div class="lead-drawer-inner">
+              <div class="lead-drawer-divider"></div>
+              <p class="lead-desc">
+                Awarded <strong>Best Male Anchor (2015–2017)</strong> and <strong>Best News Presenter (2018–2023)</strong>,
+                and qualified for <strong>Regional competition in 2016</strong>. Researched and delivered news scripts,
+                anchored live campus broadcasts, and covered major school events.
+              </p>
+              <div class="lead-skills">
+                <span class="lead-tag">Regional Qualifier (2016)</span>
+                <span class="lead-tag">Public Speaking</span>
+                <span class="lead-tag">Script Writing</span>
+                <span class="lead-tag">Rapid Information Synthesis</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1700,6 +1730,7 @@ Battle Realms Zen Trainer (v1.59.1) - SINGLE PLAYER ONLY
   <script src="script.js?v=1.0.5"></script>
   <script src="js/project-deck.js?v=1.0.13"></script>
   <script src="js/skills-matrix.js?v=1.0.8"></script>
+  <script src="js/leadership-accordion.js?v=1.0.19"></script>
 </body>
 
 </html>
