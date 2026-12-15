@@ -1,6 +1,6 @@
 /* =========================================================================
-   Modular Leadership & Communication — Full-Width Editorial Ledger (v1.0.17)
-   Consistent left-aligned header + spacious horizontal rows (zero box clutter)
+   Modular Leadership & Communication — Open Editorial Columns (v1.0.18)
+   Borderless, breathable editorial pillars directly over the constellation
    ========================================================================= */
 
 #experience.leadership-section {
@@ -9,71 +9,91 @@
 
 #experience .section-header {
   position: static;
-  margin-bottom: 32px;
+  margin-bottom: 40px;
   text-align: left;
 }
 
 #experience .section-desc {
-  max-width: 62ch;
+  max-width: 58ch;
 }
 
-/* Unified Clean Glass Surface with Spacious Horizontal Rows */
+/* Open 2-Column Editorial Layout with Centered Vertical Hairline Divider */
 #experience .leadership-grid {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px;
   padding: 0;
-  border-radius: 22px;
-  border: 1px solid var(--card-border);
-  background: var(--card);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
-  overflow: hidden;
-}
-
-#experience .leadership-grid::before {
-  display: none;
-}
-
-/* Each Experience Row: Meta Left Column + Content Right Column */
-#experience .leadership-card {
-  position: relative;
   border: none;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  padding: 32px 36px;
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
-  column-gap: 40px;
-  row-gap: 10px;
-  align-items: start;
-  transition: background 0.28s ease;
+  overflow: visible;
 }
 
-#experience .leadership-card + .leadership-card {
-  border-top: 1px solid var(--card-border);
-}
-
-/* Subtle Emerald Left Accent Bar on Hover */
-#experience .leadership-card::before {
+#experience .leadership-grid::before {
   content: "";
+  display: block;
   position: absolute;
-  top: 24px;
-  bottom: 24px;
-  left: 0;
-  width: 3px;
-  border-radius: 0 4px 4px 0;
-  background: var(--accent);
-  opacity: 0;
-  transform: scaleY(0.5);
-  box-shadow: 0 0 14px var(--accent-glow);
-  transition: opacity 0.28s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  top: 8px;
+  bottom: 8px;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(52, 211, 153, 0.35) 25%,
+    rgba(52, 211, 153, 0.35) 75%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Open Editorial Pillar (No heavy container box) */
+#experience .leadership-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 8px 16px 0;
+  border: none;
+  border-top: 2px solid rgba(52, 211, 153, 0.25);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Translucent Giant Numeral Watermark (01 / 02) */
+#experience .leadership-card::before {
+  content: "01";
+  position: absolute;
+  top: 10px;
+  right: 6px;
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(52, 211, 153, 0.08);
+  pointer-events: none;
+  user-select: none;
+  transition: color 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  width: auto;
+  height: auto;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+
+#experience .leadership-card:nth-child(2)::before {
+  content: "02";
 }
 
 #experience .leadership-card::after {
@@ -81,79 +101,88 @@
 }
 
 #experience .leadership-card:hover {
-  transform: none;
-  background: linear-gradient(90deg, rgba(52, 211, 153, 0.06) 0%, rgba(52, 211, 153, 0.015) 60%, transparent 100%);
+  transform: translateY(-3px);
+  border-top-color: var(--accent);
+  background: transparent;
   box-shadow: none;
 }
 
 #experience .leadership-card:hover::before {
-  opacity: 1;
-  transform: scaleY(1);
+  color: rgba(52, 211, 153, 0.16);
+  transform: translateY(-4px);
 }
 
-/* Left Column: Big Year + Role */
 #experience .card-meta {
-  grid-column: 1;
-  grid-row: 1 / span 3;
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 0;
-  padding-top: 2px;
-}
-
-#experience .lead-year {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  padding: 0;
-  background: transparent;
-  border: none;
-  border-radius: 0;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
 #experience .lead-role {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--accent);
-  line-height: 1.45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* Right Column: Organization + Description + Tags */
+#experience .lead-role::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+#experience .lead-year {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+}
+
 #experience .lead-org {
-  grid-column: 2;
-  grid-row: 1;
-  font-size: 1.32rem;
-  letter-spacing: -0.015em;
-  margin: 0;
+  position: relative;
+  z-index: 1;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
 }
 
 #experience .lead-desc {
-  grid-column: 2;
-  grid-row: 2;
-  max-width: 68ch;
-  line-height: 1.68;
-  margin: 0 0 8px;
+  position: relative;
+  z-index: 1;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0 0 22px;
 }
 
 #experience .lead-skills {
-  grid-column: 2;
-  grid-row: 3;
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0;
-  padding: 0;
-  border: none;
 }
 
 #experience .lead-tag {
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 5px 13px;
   font-size: 0.74rem;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--card-border);
@@ -161,24 +190,24 @@
 }
 
 #experience .lead-tag:hover {
-  border-color: rgba(52, 211, 153, 0.4);
-  background: rgba(52, 211, 153, 0.08);
+  border-color: var(--accent);
+  background: rgba(52, 211, 153, 0.1);
   color: var(--text-primary);
 }
 
 #experience .leadership-card:nth-child(2) .lead-tag:first-child {
-  border-color: rgba(52, 211, 153, 0.38);
+  border-color: rgba(52, 211, 153, 0.4);
   background: rgba(52, 211, 153, 0.12);
   color: var(--accent);
 }
 
 /* Light Mode Harmony */
-[data-theme="light"] #experience .leadership-grid {
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.07);
+[data-theme="light"] #experience .leadership-card::before {
+  color: rgba(16, 185, 129, 0.12);
 }
 
-[data-theme="light"] #experience .leadership-card:hover {
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0.07) 0%, rgba(16, 185, 129, 0.015) 60%, transparent 100%);
+[data-theme="light"] #experience .leadership-card:hover::before {
+  color: rgba(16, 185, 129, 0.22);
 }
 
 [data-theme="light"] #experience .lead-tag {
@@ -187,30 +216,20 @@
 
 /* Responsive Tablet & Mobile */
 @media (max-width: 900px) {
-  #experience .leadership-card {
+  #experience .leadership-grid {
     grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    gap: 12px;
-    padding: 24px 22px;
+    gap: 36px;
   }
 
-  #experience .card-meta {
-    grid-column: 1;
-    grid-row: 1;
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
+  #experience .leadership-grid::before {
+    display: none;
   }
 
-  #experience .lead-year {
-    font-size: 1rem;
+  #experience .leadership-card {
+    padding: 22px 0 8px;
   }
 
-  #experience .lead-org,
-  #experience .lead-desc,
-  #experience .lead-skills {
-    grid-column: 1;
-    grid-row: auto;
+  #experience .lead-org {
+    font-size: 1.3rem;
   }
 }
